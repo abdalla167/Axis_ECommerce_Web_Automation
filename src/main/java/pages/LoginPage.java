@@ -16,11 +16,23 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
-    public void login(String email, String password) {
+    public void enterEmail(String email) {
         type(emailInput, email);
+    }
+
+    public void enterPassword(String password) {
         type(passwordInput, password);
+    }
+
+    public void clickLogin() {
         click(loginButton);
         dismissSiteOverlays();
+    }
+
+    public void login(String email, String password) {
+        enterEmail(email);
+        enterPassword(password);
+        clickLogin();
     }
 
     public String errorMessage() {

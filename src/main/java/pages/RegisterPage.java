@@ -22,18 +22,38 @@ public class RegisterPage extends BasePage {
         super(driver);
     }
 
-    public void register(String firstName, String lastName, String email, String password, String confirmPassword) {
+    public void enterFirstName(String firstName) {
         type(firstNameInput, firstName);
+    }
+
+    public void enterLastName(String lastName) {
         type(lastNameInput, lastName);
+    }
+
+    public void enterEmail(String email) {
         type(emailInput, email);
+    }
+
+    public void enterPassword(String password) {
         type(passwordInput, password);
+    }
+
+    public void enterConfirmPassword(String confirmPassword) {
         type(confirmPasswordInput, confirmPassword);
+    }
+
+    public void clickRegister() {
         click(registerButton);
         dismissSiteOverlays();
     }
 
-    public void submitEmptyForm() {
-        click(registerButton);
+    public void register(String firstName, String lastName, String email, String password, String confirmPassword) {
+        enterFirstName(firstName);
+        enterLastName(lastName);
+        enterEmail(email);
+        enterPassword(password);
+        enterConfirmPassword(confirmPassword);
+        clickRegister();
     }
 
     public List<String> validationMessages() {

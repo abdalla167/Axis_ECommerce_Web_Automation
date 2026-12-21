@@ -25,7 +25,9 @@ public class LoginTests extends BaseTest {
         logout();
 
         homePage.openLoginPage();
-        loginPage.login(email, data.get("password"));
+        loginPage.enterEmail(email);
+        loginPage.enterPassword(data.get("password"));
+        loginPage.clickLogin();
 
         Assert.assertTrue(accountPage.isDashboardOpen(), "User should be redirected to My Dashboard after login.");
         Assert.assertTrue(
@@ -45,7 +47,9 @@ public class LoginTests extends BaseTest {
         logout();
 
         homePage.openLoginPage();
-        loginPage.login(email, invalidData.get("password"));
+        loginPage.enterEmail(email);
+        loginPage.enterPassword(invalidData.get("password"));
+        loginPage.clickLogin();
 
         Assert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
         Assert.assertTrue(

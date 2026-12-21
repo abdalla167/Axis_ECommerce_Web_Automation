@@ -32,7 +32,9 @@ public class CartTests extends BaseTest {
         logout();
 
         homePage.openLoginPage();
-        loginPage.login(email, data.get("password"));
+        loginPage.enterEmail(email);
+        loginPage.enterPassword(data.get("password"));
+        loginPage.clickLogin();
         Assert.assertTrue(accountPage.isDashboardOpen(), "User should be logged in and redirected to My Dashboard.");
 
         homePage.hoverAccessories();

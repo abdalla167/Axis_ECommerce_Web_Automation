@@ -26,13 +26,12 @@ public class RegisterTests extends BaseTest {
         String email = data.email();
 
         homePage.openRegisterPage();
-        registerPage.register(
-                data.get("firstName"),
-                data.get("lastName"),
-                email,
-                data.get("password"),
-                data.get("confirmPassword")
-        );
+        registerPage.enterFirstName(data.get("firstName"));
+        registerPage.enterLastName(data.get("lastName"));
+        registerPage.enterEmail(email);
+        registerPage.enterPassword(data.get("password"));
+        registerPage.enterConfirmPassword(data.get("confirmPassword"));
+        registerPage.clickRegister();
 
         Assert.assertTrue(accountPage.isDashboardOpen(), "User should land on My Dashboard after registration.");
         Assert.assertTrue(accountPage.hasSuccessMessage(), "A registration success message should be displayed.");
@@ -50,7 +49,7 @@ public class RegisterTests extends BaseTest {
         TestData data = TestData.forKey("REG_MISSING");
 
         homePage.openRegisterPage();
-        registerPage.submitEmptyForm();
+        registerPage.clickRegister();
 
         List<String> messages = registerPage.validationMessages();
         Assert.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
@@ -69,13 +68,12 @@ public class RegisterTests extends BaseTest {
         TestData data = TestData.forKey("REG_INVALID_EMAIL");
 
         homePage.openRegisterPage();
-        registerPage.register(
-                data.get("firstName"),
-                data.get("lastName"),
-                data.email(),
-                data.get("password"),
-                data.get("confirmPassword")
-        );
+        registerPage.enterFirstName(data.get("firstName"));
+        registerPage.enterLastName(data.get("lastName"));
+        registerPage.enterEmail(data.email());
+        registerPage.enterPassword(data.get("password"));
+        registerPage.enterConfirmPassword(data.get("confirmPassword"));
+        registerPage.clickRegister();
 
         List<String> messages = registerPage.validationMessages();
         Assert.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
