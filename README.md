@@ -50,7 +50,7 @@ A value of `UNIQUE` in the email column means the test creates a new email for t
 
 ## Requirements
 
-- Java 21
+- Java 21 or newer
 - Maven 3.8 or newer
 - Google Chrome
 

@@ -29,7 +29,16 @@ public final class DriverManager {
             options.addArguments("--headless=new");
         }
 
-        WebDriver driver = new ChromeDriver(options);
+        WebDriver driver;
+        try {
+            driver = new ChromeDriver(options);
+        } catch (RuntimeException exception) {
+            throw new IllegalStateException(
+                    "Chrome could not start. Install Google Chrome, then run the tests again. "
+                            + "If Chrome is already installed, update it and delete any old chromedriver.exe from PATH.",
+                    exception
+            );
+        }
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
         driver.manage().timeouts().implicitlyWait(Duration.ZERO);
         DRIVER.set(driver);
