@@ -1,6 +1,7 @@
 target/
 screenshots/*.png
 reports/*
+!reports/.gitkeep
 .idea/
 *.iml
 .classpath
