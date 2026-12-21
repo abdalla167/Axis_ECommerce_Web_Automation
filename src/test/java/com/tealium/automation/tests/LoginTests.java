@@ -1,0 +1,56 @@
+package com.tealium.automation.tests;
+
+import com.tealium.automation.base.BaseTest;
+import com.tealium.automation.utils.TestData;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+@Epic("Tealium Ecommerce Demo")
+@Feature("User Login")
+public class LoginTests extends BaseTest {
+
+    @Test(description = "TC04 - Log in with valid credentials")
+    @Story("Successful login")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Validate that a user can log in with valid credentials.")
+    public void shouldLoginWithValidCredentials() {
+        TestData data = TestData.forKey("LOGIN_VALID");
+        String email = registerNewAccount(data);
+        logout();
+
+        homePage.openLoginPage();
+        loginPage.login(email, data.get("password"));
+
+        Assert.assertTrue(accountPage.isDashboardOpen(), "User should be redirected to My Dashboard after login.");
+        Assert.assertTrue(
+                accountPage.welcomeMessage().toLowerCase().contains(data.get("firstName").toLowerCase()),
+                "The welcome message should include the logged-in user's name."
+        );
+    }
+
+    @Test(description = "TC05 - Log in with an invalid password")
+    @Story("Login validation")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Validate that the application shows an error for an invalid login attempt.")
+    public void shouldShowErrorForInvalidLogin() {
+        TestData accountData = TestData.forKey("LOGIN_VALID");
+        TestData invalidData = TestData.forKey("LOGIN_INVALID");
+        String email = registerNewAccount(accountData);
+        logout();
+
+        homePage.openLoginPage();
+        loginPage.login(email, invalidData.get("password"));
+
+        Assert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
+        Assert.assertTrue(
+                loginPage.errorMessage().contains(invalidData.get("expectedMessage")),
+                "An invalid login message should be displayed."
+        );
+    }
+}

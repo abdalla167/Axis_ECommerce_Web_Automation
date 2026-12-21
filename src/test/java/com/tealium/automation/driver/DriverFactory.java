@@ -1,0 +1,53 @@
+package com.tealium.automation.driver;
+
+import com.tealium.automation.utils.ConfigReader;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+import java.time.Duration;
+
+public final class DriverFactory {
+
+    private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
+
+    private DriverFactory() {
+    }
+
+    public static void startDriver() {
+        String browser = ConfigReader.get("browser");
+        if (!"chrome".equalsIgnoreCase(browser)) {
+            throw new IllegalArgumentException("Unsupported browser: " + browser);
+        }
+
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--window-size=1440,1200");
+        options.addArguments("--disable-gpu");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+        if (ConfigReader.getBoolean("headless")) {
+            options.addArguments("--headless=new");
+        }
+
+        WebDriver driver = new ChromeDriver(options);
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
+        driver.manage().timeouts().implicitlyWait(Duration.ZERO);
+        DRIVER.set(driver);
+    }
+
+    public static WebDriver getDriver() {
+        WebDriver driver = DRIVER.get();
+        if (driver == null) {
+            throw new IllegalStateException("WebDriver has not been started for this thread.");
+        }
+        return driver;
+    }
+
+    public static void quitDriver() {
+        WebDriver driver = DRIVER.get();
+        if (driver != null) {
+            driver.quit();
+            DRIVER.remove();
+        }
+    }
+}
