@@ -30,7 +30,7 @@ public class CartTests extends BaseTest {
         ProductPage productDetailsPage = new ProductPage(driver);
         CartPage cartPage = new CartPage(driver);
 
-        loginAsNewShopper(data);
+        loginAsNewShopper();
 
         homePage.hoverAccessories();
         Assert.assertTrue(homePage.isAccessoriesDropdownDisplayed(), "Accessories dropdown menu should be displayed.");
@@ -69,7 +69,7 @@ public class CartTests extends BaseTest {
     @Description("Validate that the product cannot be added to the cart until color and size are selected.")
     public void shouldShowErrorWhenColorAndSizeAreMissing() {
         TestData data = TestData.forKey("CART_MISSING_OPTIONS");
-        loginAsNewShopper(data);
+        loginAsNewShopper();
         ProductPage productDetailsPage = openDorianFromAccessories(data);
 
         productDetailsPage.clickAddToCart();
@@ -90,7 +90,7 @@ public class CartTests extends BaseTest {
     public void shouldShowSelectedColorAndSizeInCart() {
         TestData data = TestData.forKey("CART_SIZE_9");
         CartPage cartPage = new CartPage(driver);
-        loginAsNewShopper(data);
+        loginAsNewShopper();
         ProductPage productDetailsPage = openDorianFromAccessories(data);
 
         productDetailsPage.selectColor(data.get("color"));
@@ -112,7 +112,7 @@ public class CartTests extends BaseTest {
     public void shouldIncreaseQuantityWhenSameShoesAreAddedTwice() {
         TestData data = TestData.forKey("CART_QTY");
         CartPage cartPage = new CartPage(driver);
-        loginAsNewShopper(data);
+        loginAsNewShopper();
 
         addSelectedShoesToCart(data);
         Assert.assertEquals(cartPage.quantity(), "1", "The cart quantity should be 1 after the first add.");
@@ -130,7 +130,7 @@ public class CartTests extends BaseTest {
     public void shouldRemoveShoesFromCart() {
         TestData data = TestData.forKey("CART_REMOVE");
         CartPage cartPage = new CartPage(driver);
-        loginAsNewShopper(data);
+        loginAsNewShopper();
 
         addSelectedShoesToCart(data);
         Assert.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
@@ -144,13 +144,15 @@ public class CartTests extends BaseTest {
         );
     }
 
-    private void loginAsNewShopper(TestData data) {
-        String email = registerNewAccount(data);
+    private void loginAsNewShopper() {
+        TestData accountData = TestData.forKey("REG_VALID");
+        TestData loginData = TestData.forKey("LOGIN_VALID");
+        String email = registerNewAccount(accountData);
         logout();
 
         homePage.openLoginPage();
         loginPage.enterEmail(email);
-        loginPage.enterPassword(data.get("password"));
+        loginPage.enterPassword(loginData.get("password"));
         loginPage.clickLogin();
         Assert.assertTrue(accountPage.isDashboardOpen(), "User should be logged in and redirected to My Dashboard.");
     }

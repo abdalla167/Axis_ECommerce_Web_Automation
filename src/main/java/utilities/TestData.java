@@ -14,10 +14,23 @@ public final class TestData {
     public static TestData forKey(String dataKey) {
         Map<String, String> row = ExcelReader.readRowByKey(
                 ConfigReader.get("testDataFile"),
-                ConfigReader.get("automationDataSheet"),
+                sheetFor(dataKey),
                 dataKey
         );
         return new TestData(row);
+    }
+
+    private static String sheetFor(String dataKey) {
+        if (dataKey.startsWith("REG_")) {
+            return ConfigReader.get("registerDataSheet");
+        }
+        if (dataKey.startsWith("LOGIN_")) {
+            return ConfigReader.get("loginDataSheet");
+        }
+        if (dataKey.startsWith("CART_")) {
+            return ConfigReader.get("cartDataSheet");
+        }
+        throw new IllegalStateException("No data sheet is mapped for key: " + dataKey);
     }
 
     public String get(String column) {

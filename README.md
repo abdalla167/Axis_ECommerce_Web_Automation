@@ -41,10 +41,12 @@ reports/
 pom.xml
 ```
 
-`test-cases.xlsx` has two sheets:
+`test-cases.xlsx` has four sheets:
 
 - **Test Cases**: 15 cases, 5 for registration, 5 for login, and 5 for the cart, with description, pre-conditions, steps, test data, and expected results
-- **Automation Data**: the values the automated tests read at runtime
+- **Register**: registration values the automated tests read at runtime
+- **Login**: login values the automated tests read at runtime
+- **Cart**: product, color, size, and cart values the automated tests read at runtime
 
 A value of `UNIQUE` in the email column means the test creates a new email for that run.
 

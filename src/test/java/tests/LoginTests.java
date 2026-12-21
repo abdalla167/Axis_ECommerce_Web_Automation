@@ -22,18 +22,19 @@ public class LoginTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Validate that a user can log in with valid credentials.")
     public void shouldLoginWithValidCredentials() {
-        TestData data = TestData.forKey("LOGIN_VALID");
-        String email = registerNewAccount(data);
+        TestData accountData = TestData.forKey("REG_VALID");
+        TestData loginData = TestData.forKey("LOGIN_VALID");
+        String email = registerNewAccount(accountData);
         logout();
 
         homePage.openLoginPage();
         loginPage.enterEmail(email);
-        loginPage.enterPassword(data.get("password"));
+        loginPage.enterPassword(loginData.get("password"));
         loginPage.clickLogin();
 
         Assert.assertTrue(accountPage.isDashboardOpen(), "User should be redirected to My Dashboard after login.");
         Assert.assertTrue(
-                accountPage.welcomeMessage().toLowerCase().contains(data.get("firstName").toLowerCase()),
+                accountPage.welcomeMessage().toLowerCase().contains(accountData.get("firstName").toLowerCase()),
                 "The welcome message should include the logged-in user's name."
         );
     }
@@ -43,7 +44,7 @@ public class LoginTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that the application shows an error for an invalid login attempt.")
     public void shouldShowErrorForInvalidLogin() {
-        TestData accountData = TestData.forKey("LOGIN_VALID");
+        TestData accountData = TestData.forKey("REG_VALID");
         TestData invalidData = TestData.forKey("LOGIN_INVALID");
         String email = registerNewAccount(accountData);
         logout();
