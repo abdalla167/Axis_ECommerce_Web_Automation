@@ -62,10 +62,10 @@ Selenium Manager downloads the matching ChromeDriver automatically.
 mvn test
 ```
 
-To watch the browser, set `headless=false` in `src/test/resources/config.properties`, or run:
+The browser is visible by default. To run without opening a Chrome window:
 
 ```bash
-mvn test -Dheadless=false
+mvn test -Dheadless=true
 ```
 
 ## Allure report
