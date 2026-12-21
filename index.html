@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tealium Ecommerce Test Suite</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5c6b7a;
+      --line: #e4e8ee;
+      --paper: #f6f4ef;
+      --card: #ffffff;
+      --teal: #0f6e6b;
+      --teal-soft: #e7f4f3;
+      --amber: #8a5a12;
+      --amber-soft: #fff4df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+    header, main, footer { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 36px 0 12px; }
+    .eyebrow {
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 8px 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; }
+    .lead { max-width: 680px; color: var(--muted); font-size: 18px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0 8px;
+    }
+    .stat, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .stat { padding: 16px 18px; }
+    .stat strong { display: block; font-size: 28px; }
+    .stat span { color: var(--muted); font-size: 14px; }
+    section { margin: 28px 0; }
+    h2 { margin: 0 0 12px; font-size: 22px; }
+    .grid { display: grid; gap: 12px; }
+    .card { padding: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .pill {
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .positive { background: var(--teal-soft); color: var(--teal); }
+    .negative { background: var(--amber-soft); color: var(--amber); }
+    .feature { color: var(--muted); font-size: 13px; }
+    ol { margin: 8px 0 0; padding-left: 20px; }
+    code {
+      background: #eef2f5;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.92em;
+    }
+    footer { padding: 8px 0 36px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: 1fr; }
+      header { padding-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Web automation assessment</div>
+    <h1>Tealium Ecommerce test suite</h1>
+    <p class="lead">
+      Selenium and TestNG checks for registration, login, and adding Dorian shoes to the cart
+      on the Tealium Ecommerce Demo store.
+    </p>
+    <div class="stats">
+      <div class="stat"><strong>6</strong><span>Test cases in Excel</span></div>
+      <div class="stat"><strong>3</strong><span>Features covered</span></div>
+      <div class="stat"><strong>6 / 6</strong><span>Last local run passed</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Test cases</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="meta"><span class="pill positive">TC01 · Positive</span><span class="feature">User Registration</span></div>
+          <h3>Register with valid credentials</h3>
+          <p>A new shopper creates an account and lands on My Dashboard with a registration success message.</p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="pill negative">TC02 · Negative</span><span class="feature">User Registration</span></div>
+          <h3>Register with missing required fields</h3>
+          <p>Submitting an empty registration form keeps the user on the page and shows that each required field is missing.</p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="pill negative">TC03 · Negative</span><span class="feature">User Registration</span></div>
+          <h3>Register with an invalid email</h3>
+          <p>An email such as <code>ahmed@ali</code> is rejected with a valid-email message.</p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="pill positive">TC04 · Positive</span><span class="feature">User Login</span></div>
+          <h3>Log in with valid credentials</h3>
+          <p>A registered user logs in and is redirected to My Dashboard.</p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="pill negative">TC05 · Negative</span><span class="feature">User Login</span></div>
+          <h3>Log in with an invalid password</h3>
+          <p>A wrong password keeps the user on the Login page and shows <code>Invalid login or password.</code></p>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="pill positive">TC06 · Positive</span><span class="feature">Shopping Cart</span></div>
+          <h3>Add Dorian shoes to the cart</h3>
+          <p>After login, the user opens Accessories, sorts Shoes by price, chooses Black and size 10, and sees the cart confirmation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>How the suite is organized</h2>
+      <article class="card">
+        <ol>
+          <li><code>pages/</code> holds one Page Object for each store page.</li>
+          <li><code>tests/</code> contains the registration, login, and cart tests.</li>
+          <li><code>testdata/test-cases.xlsx</code> stores the written cases and the automation data.</li>
+          <li>Allure records each result and attaches a screenshot.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section>
+      <h2>Run it locally</h2>
+      <article class="card">
+        <p>Java 21, Maven, and Chrome are required.</p>
+        <p><code>mvn test</code></p>
+        <p>The written cases live in the Excel file. The automated values are read from the Automation Data sheet, so emails and passwords are not hard-coded in the tests.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Review page for the Tealium Ecommerce automation project. The live store under test is ecommerce.tealiumdemo.com.
+  </footer>
+</body>
+</html>
