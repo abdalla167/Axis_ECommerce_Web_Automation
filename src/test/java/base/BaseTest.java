@@ -27,7 +27,8 @@ public abstract class BaseTest {
         registerPage = new RegisterPage(driver);
         loginPage = new LoginPage(driver);
         accountPage = new AccountPage(driver);
-        homePage.openHomePage();
+        driver.get(ConfigReader.get("baseUrl"));
+        homePage.dismissSiteOverlays();
     }
 
     @AfterMethod(alwaysRun = true)

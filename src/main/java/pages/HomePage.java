@@ -1,7 +1,6 @@
 package pages;
 
 import base.BasePage;
-import utilities.ConfigReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -16,10 +15,6 @@ public class HomePage extends BasePage {
 
     public HomePage(WebDriver driver) {
         super(driver);
-    }
-
-    public void openHomePage() {
-        open(ConfigReader.get("baseUrl"));
     }
 
     public void openRegisterPage() {
