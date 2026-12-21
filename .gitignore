@@ -1,4 +1,6 @@
 target/
+screenshots/*.png
+reports/*
 .idea/
 *.iml
 .classpath

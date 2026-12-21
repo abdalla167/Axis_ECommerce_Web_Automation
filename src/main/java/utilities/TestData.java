@@ -1,4 +1,4 @@
-package com.tealium.automation.utils;
+package utilities;
 
 import java.util.Map;
 import java.util.UUID;

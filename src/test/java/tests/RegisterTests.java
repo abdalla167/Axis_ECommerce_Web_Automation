@@ -1,7 +1,7 @@
-package com.tealium.automation.tests;
+package tests;
 
-import com.tealium.automation.base.BaseTest;
-import com.tealium.automation.utils.TestData;
+import base.BaseTest;
+import utilities.TestData;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -15,7 +15,7 @@ import java.util.List;
 
 @Epic("Tealium Ecommerce Demo")
 @Feature("User Registration")
-public class RegistrationTests extends BaseTest {
+public class RegisterTests extends BaseTest {
 
     @Test(description = "TC01 - Register with valid credentials")
     @Story("Successful registration")

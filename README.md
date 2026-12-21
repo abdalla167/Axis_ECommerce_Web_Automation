@@ -24,17 +24,20 @@ Supporting tools:
 ## Project layout
 
 ```text
-src/test/java/com/tealium/automation
-  base/         shared browser setup and page helpers
-  driver/       Chrome driver creation
+src/main/java
+  base/         BasePage helpers
   pages/        one class per store page
-  tests/        registration, login, and cart tests
-  utils/        config and Excel readers
+  utilities/    driver, config, and Excel readers
   listeners/    screenshots for the Allure report
+src/test/java
+  base/         BaseTest setup and teardown
+  tests/        registration, login, and cart tests
 src/test/resources
   config.properties
+  testng.xml
   testdata/test-cases.xlsx
-testng.xml
+screenshots/
+reports/
 pom.xml
 ```
 

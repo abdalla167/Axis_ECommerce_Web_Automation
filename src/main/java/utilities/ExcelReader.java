@@ -1,4 +1,4 @@
-package com.tealium.automation.utils;
+package utilities;
 
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.DataFormatter;

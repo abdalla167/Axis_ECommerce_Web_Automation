@@ -1,7 +1,7 @@
-package com.tealium.automation.pages;
+package pages;
 
-import com.tealium.automation.base.BasePage;
-import com.tealium.automation.utils.ConfigReader;
+import base.BasePage;
+import utilities.ConfigReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 

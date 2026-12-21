@@ -1,10 +1,10 @@
-package com.tealium.automation.tests;
+package tests;
 
-import com.tealium.automation.base.BaseTest;
-import com.tealium.automation.pages.CartPage;
-import com.tealium.automation.pages.ProductDetailsPage;
-import com.tealium.automation.pages.ShoesPage;
-import com.tealium.automation.utils.TestData;
+import base.BaseTest;
+import pages.CartPage;
+import pages.ProductPage;
+import pages.ShoesPage;
+import utilities.TestData;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
@@ -16,7 +16,7 @@ import org.testng.annotations.Test;
 
 @Epic("Tealium Ecommerce Demo")
 @Feature("Shopping Cart")
-public class ShoppingCartTests extends BaseTest {
+public class CartTests extends BaseTest {
 
     @Test(description = "TC06 - Add Dorian shoes to the cart")
     @Story("Add product from Accessories to Shopping Cart")
@@ -25,7 +25,7 @@ public class ShoppingCartTests extends BaseTest {
     public void shouldAddShoesFromAccessoriesToCart() {
         TestData data = TestData.forKey("CART_SHOES");
         ShoesPage shoesPage = new ShoesPage(driver);
-        ProductDetailsPage productDetailsPage = new ProductDetailsPage(driver);
+        ProductPage productDetailsPage = new ProductPage(driver);
         CartPage cartPage = new CartPage(driver);
 
         String email = registerNewAccount(data);

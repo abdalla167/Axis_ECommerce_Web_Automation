@@ -1,6 +1,6 @@
-package com.tealium.automation.pages;
+package pages;
 
-import com.tealium.automation.base.BasePage;
+import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;

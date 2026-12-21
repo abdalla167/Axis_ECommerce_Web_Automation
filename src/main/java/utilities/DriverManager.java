@@ -1,17 +1,17 @@
-package com.tealium.automation.driver;
+package utilities;
 
-import com.tealium.automation.utils.ConfigReader;
+import utilities.ConfigReader;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.time.Duration;
 
-public final class DriverFactory {
+public final class DriverManager {
 
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
 
-    private DriverFactory() {
+    private DriverManager() {
     }
 
     public static void startDriver() {

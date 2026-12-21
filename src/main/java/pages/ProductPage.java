@@ -1,18 +1,18 @@
-package com.tealium.automation.pages;
+package pages;
 
-import com.tealium.automation.base.BasePage;
+import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-public class ProductDetailsPage extends BasePage {
+public class ProductPage extends BasePage {
 
     private final By productName = By.cssSelector(".product-shop .product-name span.h1, .product-shop .product-name");
     private final By colorLabel = By.id("select_label_color");
     private final By sizeLabel = By.id("select_label_shoe_size");
     private final By addToCartButton = By.cssSelector("button.btn-cart");
 
-    public ProductDetailsPage(WebDriver driver) {
+    public ProductPage(WebDriver driver) {
         super(driver);
     }
 

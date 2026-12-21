@@ -1,12 +1,12 @@
-package com.tealium.automation.base;
+package base;
 
-import com.tealium.automation.driver.DriverFactory;
-import com.tealium.automation.pages.AccountPage;
-import com.tealium.automation.pages.HomePage;
-import com.tealium.automation.pages.LoginPage;
-import com.tealium.automation.pages.RegisterPage;
-import com.tealium.automation.utils.ConfigReader;
-import com.tealium.automation.utils.TestData;
+import utilities.DriverManager;
+import pages.AccountPage;
+import pages.HomePage;
+import pages.LoginPage;
+import pages.RegisterPage;
+import utilities.ConfigReader;
+import utilities.TestData;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -21,8 +21,8 @@ public abstract class BaseTest {
 
     @BeforeMethod(alwaysRun = true)
     public void setUp() {
-        DriverFactory.startDriver();
-        driver = DriverFactory.getDriver();
+        DriverManager.startDriver();
+        driver = DriverManager.getDriver();
         homePage = new HomePage(driver);
         registerPage = new RegisterPage(driver);
         loginPage = new LoginPage(driver);
@@ -32,7 +32,7 @@ public abstract class BaseTest {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        DriverFactory.quitDriver();
+        DriverManager.quitDriver();
     }
 
     protected String registerNewAccount(TestData data) {

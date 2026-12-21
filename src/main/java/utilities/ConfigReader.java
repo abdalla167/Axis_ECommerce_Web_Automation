@@ -1,4 +1,4 @@
-package com.tealium.automation.utils;
+package utilities;
 
 import java.io.IOException;
 import java.io.InputStream;

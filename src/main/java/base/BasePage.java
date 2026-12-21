@@ -1,6 +1,6 @@
-package com.tealium.automation.base;
+package base;
 
-import com.tealium.automation.utils.ConfigReader;
+import utilities.ConfigReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
