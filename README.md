@@ -2,11 +2,11 @@
 
 Selenium and TestNG automation suite for the [Tealium Ecommerce Demo](https://ecommerce.tealiumdemo.com/) store.
 
-The suite covers:
+The suite covers 15 test cases, 5 for each feature:
 
-- User registration, including missing fields and an invalid email
-- User login, including an invalid password
-- Adding Dorian shoes to the cart from Accessories, with a check after every step
+- User registration: valid registration, missing fields, invalid email, password mismatch, and an email that is already registered
+- User login: valid login, invalid password, empty fields, invalid email, and an unregistered email
+- Shopping cart: the Accessories flow that adds Dorian shoes, missing color and size, selected options in the cart, quantity after a second add, and removing the product
 
 ## Why this stack
 
@@ -43,7 +43,7 @@ pom.xml
 
 `test-cases.xlsx` has two sheets:
 
-- **Test Cases**: the manual cases, with description, pre-conditions, steps, test data, and expected results
+- **Test Cases**: 15 cases, 5 for registration, 5 for login, and 5 for the cart, with description, pre-conditions, steps, test data, and expected results
 - **Automation Data**: the values the automated tests read at runtime
 
 A value of `UNIQUE` in the email column means the test creates a new email for that run.

@@ -11,11 +11,13 @@ import io.qameta.allure.Story;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.List;
+
 @Epic("Tealium Ecommerce Demo")
 @Feature("User Login")
 public class LoginTests extends BaseTest {
 
-    @Test(description = "TC04 - Log in with valid credentials")
+    @Test(description = "TC06 - Log in with valid credentials")
     @Story("Successful login")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Validate that a user can log in with valid credentials.")
@@ -36,7 +38,7 @@ public class LoginTests extends BaseTest {
         );
     }
 
-    @Test(description = "TC05 - Log in with an invalid password")
+    @Test(description = "TC07 - Log in with an invalid password")
     @Story("Login validation")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that the application shows an error for an invalid login attempt.")
@@ -54,6 +56,64 @@ public class LoginTests extends BaseTest {
         Assert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
         Assert.assertTrue(
                 loginPage.errorMessage().contains(invalidData.get("expectedMessage")),
+                "An invalid login message should be displayed."
+        );
+    }
+
+    @Test(description = "TC08 - Log in with empty email and password")
+    @Story("Login validation")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Validate that the application shows an error when login fields are empty.")
+    public void shouldShowErrorWhenLoginFieldsAreEmpty() {
+        TestData data = TestData.forKey("LOGIN_EMPTY");
+
+        homePage.openLoginPage();
+        loginPage.clickLogin();
+
+        List<String> messages = loginPage.validationMessages();
+        Assert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
+        Assert.assertFalse(messages.isEmpty(), "Required-field messages should be displayed.");
+        Assert.assertTrue(
+                messages.stream().allMatch(message -> message.contains(data.get("expectedMessage"))),
+                "Each validation message should say the field is required."
+        );
+    }
+
+    @Test(description = "TC09 - Log in with an invalid email format")
+    @Story("Login validation")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Validate that the application shows an error when the login email format is invalid.")
+    public void shouldShowErrorForInvalidLoginEmail() {
+        TestData data = TestData.forKey("LOGIN_INVALID_EMAIL");
+
+        homePage.openLoginPage();
+        loginPage.enterEmail(data.email());
+        loginPage.enterPassword(data.get("password"));
+        loginPage.clickLogin();
+
+        List<String> messages = loginPage.validationMessages();
+        Assert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
+        Assert.assertTrue(
+                messages.stream().anyMatch(message -> message.contains(data.get("expectedMessage"))),
+                "An invalid email message should be displayed."
+        );
+    }
+
+    @Test(description = "TC10 - Log in with an unregistered email")
+    @Story("Login validation")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Validate that the application shows an error when the email is not registered.")
+    public void shouldShowErrorForUnregisteredEmail() {
+        TestData data = TestData.forKey("LOGIN_UNKNOWN");
+
+        homePage.openLoginPage();
+        loginPage.enterEmail(data.email());
+        loginPage.enterPassword(data.get("password"));
+        loginPage.clickLogin();
+
+        Assert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
+        Assert.assertTrue(
+                loginPage.errorMessage().contains(data.get("expectedMessage")),
                 "An invalid login message should be displayed."
         );
     }

@@ -5,12 +5,16 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class ProductPage extends BasePage {
 
     private final By productName = By.cssSelector(".product-shop .product-name span.h1, .product-shop .product-name");
     private final By colorLabel = By.id("select_label_color");
     private final By sizeLabel = By.id("select_label_shoe_size");
     private final By addToCartButton = By.cssSelector("button.btn-cart");
+    private final By validationMessages = By.cssSelector(".validation-advice");
 
     public ProductPage(WebDriver driver) {
         super(driver);
@@ -50,5 +54,23 @@ public class ProductPage extends BasePage {
         clickFirstDisplayed(addToCartButton);
         wait.until(ExpectedConditions.urlContains("/checkout/cart"));
         dismissSiteOverlays();
+    }
+
+    public void clickAddToCart() {
+        clickFirstDisplayed(addToCartButton);
+        dismissSiteOverlays();
+    }
+
+    public boolean isProductPageOpen() {
+        return currentUrl().contains("/accessories/shoes/") && isDisplayed(productName);
+    }
+
+    public List<String> validationMessages() {
+        visible(validationMessages);
+        return driver.findElements(validationMessages).stream()
+                .filter(element -> element.isDisplayed())
+                .map(element -> element.getText().trim())
+                .filter(text -> !text.isEmpty())
+                .collect(Collectors.toList());
     }
 }

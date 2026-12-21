@@ -82,4 +82,60 @@ public class RegisterTests extends BaseTest {
                 "An invalid email message should be displayed."
         );
     }
+
+    @Test(description = "TC04 - Register with passwords that do not match")
+    @Story("Registration validation")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Validate that registration is rejected when the password and confirm password are different.")
+    public void shouldShowErrorWhenPasswordsDoNotMatch() {
+        TestData data = TestData.forKey("REG_MISMATCH");
+
+        homePage.openRegisterPage();
+        registerPage.enterFirstName(data.get("firstName"));
+        registerPage.enterLastName(data.get("lastName"));
+        registerPage.enterEmail(data.email());
+        registerPage.enterPassword(data.get("password"));
+        registerPage.enterConfirmPassword(data.get("confirmPassword"));
+        registerPage.clickRegister();
+
+        List<String> messages = registerPage.validationMessages();
+        Assert.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
+        Assert.assertTrue(
+                messages.stream().anyMatch(message -> message.contains(data.get("expectedMessage"))),
+                "A password mismatch message should be displayed."
+        );
+    }
+
+    @Test(description = "TC05 - Register with an email that already exists")
+    @Story("Registration validation")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Validate that the application rejects registration with an email that is already registered.")
+    public void shouldShowErrorWhenEmailIsAlreadyRegistered() {
+        TestData data = TestData.forKey("REG_DUPLICATE");
+        String email = data.email();
+
+        homePage.openRegisterPage();
+        registerPage.enterFirstName(data.get("firstName"));
+        registerPage.enterLastName(data.get("lastName"));
+        registerPage.enterEmail(email);
+        registerPage.enterPassword(data.get("password"));
+        registerPage.enterConfirmPassword(data.get("confirmPassword"));
+        registerPage.clickRegister();
+        Assert.assertTrue(accountPage.isDashboardOpen(), "The first registration should create the account.");
+
+        logout();
+        homePage.openRegisterPage();
+        registerPage.enterFirstName(data.get("firstName"));
+        registerPage.enterLastName(data.get("lastName"));
+        registerPage.enterEmail(email);
+        registerPage.enterPassword(data.get("password"));
+        registerPage.enterConfirmPassword(data.get("confirmPassword"));
+        registerPage.clickRegister();
+
+        Assert.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
+        Assert.assertTrue(
+                registerPage.errorMessage().contains(data.get("expectedMessage")),
+                "A duplicate email message should be displayed."
+        );
+    }
 }

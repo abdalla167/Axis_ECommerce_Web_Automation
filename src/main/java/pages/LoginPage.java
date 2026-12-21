@@ -4,12 +4,16 @@ import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class LoginPage extends BasePage {
 
     private final By emailInput = By.id("email");
     private final By passwordInput = By.id("pass");
     private final By loginButton = By.id("send2");
     private final By errorMessage = By.cssSelector(".error-msg");
+    private final By validationMessages = By.cssSelector(".validation-advice");
     private final By pageHeading = By.cssSelector(".page-title h1, h1");
 
     public LoginPage(WebDriver driver) {
@@ -37,6 +41,15 @@ public class LoginPage extends BasePage {
 
     public String errorMessage() {
         return textOf(errorMessage);
+    }
+
+    public List<String> validationMessages() {
+        visible(validationMessages);
+        return driver.findElements(validationMessages).stream()
+                .filter(element -> element.isDisplayed())
+                .map(element -> element.getText().trim())
+                .filter(text -> !text.isEmpty())
+                .collect(Collectors.toList());
     }
 
     public boolean isLoginPageOpen() {

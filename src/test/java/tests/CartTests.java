@@ -14,11 +14,13 @@ import io.qameta.allure.Story;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.List;
+
 @Epic("Tealium Ecommerce Demo")
 @Feature("Shopping Cart")
 public class CartTests extends BaseTest {
 
-    @Test(description = "TC06 - Add Dorian shoes to the cart")
+    @Test(description = "TC11 - Add Dorian shoes to the cart")
     @Story("Add product from Accessories to Shopping Cart")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Validate login, Accessories navigation, price sorting, product options, and add to cart.")
@@ -28,14 +30,7 @@ public class CartTests extends BaseTest {
         ProductPage productDetailsPage = new ProductPage(driver);
         CartPage cartPage = new CartPage(driver);
 
-        String email = registerNewAccount(data);
-        logout();
-
-        homePage.openLoginPage();
-        loginPage.enterEmail(email);
-        loginPage.enterPassword(data.get("password"));
-        loginPage.clickLogin();
-        Assert.assertTrue(accountPage.isDashboardOpen(), "User should be logged in and redirected to My Dashboard.");
+        loginAsNewShopper(data);
 
         homePage.hoverAccessories();
         Assert.assertTrue(homePage.isAccessoriesDropdownDisplayed(), "Accessories dropdown menu should be displayed.");
@@ -66,5 +61,116 @@ public class CartTests extends BaseTest {
                 "A confirmation message should say the product was added."
         );
         Assert.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
+    }
+
+    @Test(description = "TC12 - Add Dorian shoes without color and size")
+    @Story("Cart validation")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Validate that the product cannot be added to the cart until color and size are selected.")
+    public void shouldShowErrorWhenColorAndSizeAreMissing() {
+        TestData data = TestData.forKey("CART_MISSING_OPTIONS");
+        loginAsNewShopper(data);
+        ProductPage productDetailsPage = openDorianFromAccessories(data);
+
+        productDetailsPage.clickAddToCart();
+
+        List<String> messages = productDetailsPage.validationMessages();
+        Assert.assertTrue(productDetailsPage.isProductPageOpen(), "User should stay on the product details page.");
+        Assert.assertFalse(messages.isEmpty(), "Required option messages should be displayed.");
+        Assert.assertTrue(
+                messages.stream().allMatch(message -> message.contains(data.get("expectedMessage"))),
+                "Each validation message should say the option is required."
+        );
+    }
+
+    @Test(description = "TC13 - Add Dorian shoes with size 9")
+    @Story("Add product from Accessories to Shopping Cart")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Validate that the cart shows the color and size selected on the product page.")
+    public void shouldShowSelectedColorAndSizeInCart() {
+        TestData data = TestData.forKey("CART_SIZE_9");
+        CartPage cartPage = new CartPage(driver);
+        loginAsNewShopper(data);
+        ProductPage productDetailsPage = openDorianFromAccessories(data);
+
+        productDetailsPage.selectColor(data.get("color"));
+        productDetailsPage.selectSize(data.get("size"));
+        Assert.assertTrue(productDetailsPage.isColorSelected(data.get("color")), "Selected color should be highlighted.");
+        Assert.assertTrue(productDetailsPage.isSizeSelected(data.get("size")), "Selected size should be highlighted.");
+
+        productDetailsPage.addToCart();
+        Assert.assertTrue(cartPage.isCartPageOpen(), "User should be redirected to the shopping cart.");
+        Assert.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
+        Assert.assertTrue(cartPage.selectedOptions().contains(data.get("color")), "The cart should show the selected color.");
+        Assert.assertTrue(cartPage.selectedOptions().contains(data.get("size")), "The cart should show the selected size.");
+    }
+
+    @Test(description = "TC14 - Add the same shoes to the cart twice")
+    @Story("Add product from Accessories to Shopping Cart")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Validate that adding the same shoes twice increases the cart quantity.")
+    public void shouldIncreaseQuantityWhenSameShoesAreAddedTwice() {
+        TestData data = TestData.forKey("CART_QTY");
+        CartPage cartPage = new CartPage(driver);
+        loginAsNewShopper(data);
+
+        addSelectedShoesToCart(data);
+        Assert.assertEquals(cartPage.quantity(), "1", "The cart quantity should be 1 after the first add.");
+
+        addSelectedShoesToCart(data);
+        Assert.assertTrue(cartPage.isCartPageOpen(), "User should be redirected to the shopping cart.");
+        Assert.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
+        Assert.assertEquals(cartPage.quantity(), data.get("quantity"), "The cart quantity should increase after the second add.");
+    }
+
+    @Test(description = "TC15 - Remove Dorian shoes from the cart")
+    @Story("Shopping cart")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Validate that a product added from Accessories can be removed from the shopping cart.")
+    public void shouldRemoveShoesFromCart() {
+        TestData data = TestData.forKey("CART_REMOVE");
+        CartPage cartPage = new CartPage(driver);
+        loginAsNewShopper(data);
+
+        addSelectedShoesToCart(data);
+        Assert.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
+
+        cartPage.removeItem();
+
+        Assert.assertTrue(cartPage.isCartEmpty(), "The shopping cart should be empty after the product is removed.");
+        Assert.assertTrue(
+                cartPage.emptyCartMessage().contains(data.get("expectedMessage")),
+                "The empty cart message should be displayed."
+        );
+    }
+
+    private void loginAsNewShopper(TestData data) {
+        String email = registerNewAccount(data);
+        logout();
+
+        homePage.openLoginPage();
+        loginPage.enterEmail(email);
+        loginPage.enterPassword(data.get("password"));
+        loginPage.clickLogin();
+        Assert.assertTrue(accountPage.isDashboardOpen(), "User should be logged in and redirected to My Dashboard.");
+    }
+
+    private ProductPage openDorianFromAccessories(TestData data) {
+        ShoesPage shoesPage = new ShoesPage(driver);
+        ProductPage productDetailsPage = new ProductPage(driver);
+
+        homePage.hoverAccessories();
+        homePage.openShoesFromAccessories();
+        shoesPage.waitUntilOpen();
+        shoesPage.openProduct(data.get("productName"));
+        productDetailsPage.waitUntilOpen();
+        return productDetailsPage;
+    }
+
+    private void addSelectedShoesToCart(TestData data) {
+        ProductPage productDetailsPage = openDorianFromAccessories(data);
+        productDetailsPage.selectColor(data.get("color"));
+        productDetailsPage.selectSize(data.get("size"));
+        productDetailsPage.addToCart();
     }
 }

@@ -16,6 +16,7 @@ public class RegisterPage extends BasePage {
     private final By confirmPasswordInput = By.id("confirmation");
     private final By registerButton = By.cssSelector("button[title='Register']");
     private final By validationMessages = By.cssSelector(".validation-advice");
+    private final By errorMessage = By.cssSelector(".error-msg");
     private final By pageHeading = By.cssSelector(".page-title h1, h1");
 
     public RegisterPage(WebDriver driver) {
@@ -54,6 +55,10 @@ public class RegisterPage extends BasePage {
         enterPassword(password);
         enterConfirmPassword(confirmPassword);
         clickRegister();
+    }
+
+    public String errorMessage() {
+        return textOf(errorMessage);
     }
 
     public List<String> validationMessages() {
