@@ -1,8 +1,10 @@
 package pages;
 
 import base.BasePage;
+import utilities.TestData;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -15,6 +17,8 @@ public class LoginPage extends BasePage {
     private final By errorMessage = By.cssSelector(".error-msg");
     private final By validationMessages = By.cssSelector(".validation-advice");
     private final By pageHeading = By.cssSelector(".page-title h1, h1");
+    private final By accountLink = By.cssSelector("a.skip-account");
+    private final By loginLink = By.cssSelector("#header-account a[title='Log In'], #header-account a[href*='customer/account/login']");
 
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -33,10 +37,17 @@ public class LoginPage extends BasePage {
         dismissSiteOverlays();
     }
 
-    public void loginWithValidCredentials(String email, String password) {
-        enterEmail(email);
-        enterPassword(password);
+    public void loginWithValidCredentials() {
+        TestData loginData = TestData.forKey("LOGIN_VALID");
+        click(accountLink);
+        click(loginLink);
+        dismissSiteOverlays();
+        enterEmail(loginData.email());
+        enterPassword(loginData.get("password"));
         clickLogin();
+        wait.until(ExpectedConditions.urlContains("/customer/account"));
+        wait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
+        dismissSiteOverlays();
     }
 
     public String errorMessage() {

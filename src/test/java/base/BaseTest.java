@@ -52,6 +52,8 @@ public abstract class BaseTest implements IHookable {
         shoesPage = new ShoesPage(driver);
         productDetailsPage = new ProductPage(driver);
         cartPage = new CartPage(driver);
+        driver.get(ConfigReader.get("baseUrl"));
+        homePage.dismissSiteOverlays();
     }
 
     @BeforeMethod(alwaysRun = true)

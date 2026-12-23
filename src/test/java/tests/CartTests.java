@@ -1,7 +1,6 @@
 package tests;
 
 import base.BaseTest;
-import utilities.ConfigReader;
 import utilities.TestData;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -23,12 +22,7 @@ public class CartTests extends BaseTest {
 
     @BeforeClass(alwaysRun = true)
     public void setUpClass() {
-        TestData loginData = TestData.forKey("LOGIN_VALID");
-        driver.get(ConfigReader.get("baseUrl"));
-        homePage.dismissSiteOverlays();
-        homePage.openLoginPage();
-        loginPage.loginWithValidCredentials(loginData.email(), loginData.get("password"));
-        accountPage.waitUntilDashboardIsOpen();
+        loginPage.loginWithValidCredentials();
     }
 
     @Override
@@ -36,8 +30,7 @@ public class CartTests extends BaseTest {
     public void setUp() {
         softAssert = new SoftAssert();
         cartPage.emptyCart();
-        driver.get(ConfigReader.get("baseUrl"));
-        homePage.dismissSiteOverlays();
+        homePage.openHomePage();
     }
 
     @Test(description = "TC01 - Add Dorian shoes to the cart")
