@@ -2,11 +2,11 @@
 
 Selenium and TestNG automation suite for the [Tealium Ecommerce Demo](https://ecommerce.tealiumdemo.com/) store.
 
-The suite covers 15 test cases, 5 for each feature:
+The suite covers registration, login, and the shopping cart. Registration and login have 5 test cases each. The cart has 8 test cases.
 
 - User registration: valid registration, missing fields, invalid email, password mismatch, and an email that is already registered
 - User login: valid login, invalid password, empty fields, invalid email, and an unregistered email
-- Shopping cart: open Shoes from Accessories, sort by price, select color and size, add Dorian shoes to the cart, and remove the product
+- Shopping cart: open Shoes from Accessories, sort by price, select color and size, add Dorian shoes, remove the product, missing options, the selected options in the cart, and quantity after a second add
 
 ## Why this stack
 
@@ -43,7 +43,7 @@ pom.xml
 
 `test-cases.xlsx` has four sheets:
 
-- **Test Cases**: 15 cases, 5 for registration, 5 for login, and 5 for the cart, with description, pre-conditions, steps, test data, and expected results
+- **Test Cases**: 18 cases, 5 for registration, 5 for login, and 8 for the cart, with description, pre-conditions, steps, test data, and expected results
 - **Register**: registration values the automated tests read at runtime
 - **Login**: login values the automated tests read at runtime, including the registered account used by the valid-login and invalid-password cases
 - **Cart**: product, color, size, and cart values the automated tests read at runtime
