@@ -10,16 +10,21 @@ The suite covers registration, login, and the shopping cart. Registration and lo
 
 ## Why this stack
 
-Selenium drives the browser the same way a shopper uses the store: forms, hover menus, sorting, and product options.
+The assessment asks for Selenium with TestNG, and for a short justification of the tools. The choice is based on return on investment: each tool should save setup time, reduce maintenance, or make the result easier to review.
 
-TestNG runs the tests, groups them by feature, and reports pass or fail. It also works cleanly with Allure.
+**Selenium WebDriver** controls Chrome the same way a shopper uses the store. The cart flow needs hover menus, sorting, and color and size selection, and Selenium can do all of that in a real browser. It is free, widely used, and Selenium Manager downloads the matching ChromeDriver, so the machine does not need a separate driver install.
 
-Supporting tools:
+**TestNG** runs the tests, keeps registration, login, and cart in separate classes, and reports pass or fail. Annotations such as `@BeforeClass` and `@BeforeMethod` open the browser once per class and prepare each test. TestNG also connects cleanly to Allure. The return is less setup code and a clear result for each case.
 
-- **Maven** downloads libraries and runs the suite with one command.
-- **Page Object Model** keeps each page's locators and actions in one class, so a page change is fixed in one place.
-- **Apache POI** reads test data from Excel, so emails, passwords, and product options are not hard-coded in the tests.
-- **Allure** produces a readable report with steps, results, and screenshots.
+**Maven Wrapper** downloads the libraries and runs the suite with one command: `.\mvnw.cmd test` on Windows. The wrapper is inside the project, so the tests can run even when Maven is not installed on the machine.
+
+**Page Object Model** keeps each page's locators and actions in one class. If a button or field changes, the fix is in that page class, and the tests keep calling the same steps. This costs a little more structure at the start, and saves time when the site or the tests change.
+
+**Apache POI** reads the Excel file `test-data.xlsx`. Emails, passwords, product name, color, and size stay outside the Java code. Changing a test value does not require a code change, which is what the assessment asks for.
+
+**Allure** writes one report file, `reports/AllureReport.html`, after the run. The report shows each test, its result, and a screenshot. A reviewer can open that file in the browser without starting a separate report server.
+
+**Git** keeps the project history and lets the reviewer clone the same code and run it. The README explains the setup and the run command.
 
 ## Project layout
 
