@@ -22,13 +22,13 @@ import java.util.List;
 public class CartTests extends BaseTest {
 
     @BeforeClass(alwaysRun = true)
-    public void loginOnce() {
+    public void setUpClass() {
         TestData loginData = TestData.forKey("LOGIN_VALID");
         driver.get(ConfigReader.get("baseUrl"));
         homePage.dismissSiteOverlays();
         homePage.openLoginPage();
         loginPage.login(loginData.email(), loginData.get("password"));
-        Assert.assertTrue(accountPage.isDashboardOpen(), "User should be logged in and redirected to My Dashboard.");
+        accountPage.waitUntilDashboardIsOpen();
     }
 
     @Override
