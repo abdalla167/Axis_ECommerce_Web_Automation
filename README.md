@@ -73,11 +73,13 @@ On macOS or Linux:
 ./mvnw test
 ```
 
-The browser is visible by default. Chrome opens once for each test class and closes after that class finishes. To run without opening a Chrome window:
+The browser is visible by default and opens maximized. Chrome opens once for each test class and closes after that class finishes. To run without opening a Chrome window:
 
 ```powershell
 .\mvnw.cmd test -Dheadless=true
 ```
+
+To run one class from IntelliJ, right-click `RegisterTests`, `LoginTests`, or `CartTests` and choose Run.
 
 ## Allure report
 
@@ -87,4 +89,4 @@ When the run finishes, open this file in the browser:
 reports/AllureReport.html
 ```
 
-The file is created automatically after the tests finish. Each test attaches a screenshot.
+The file is created automatically after the tests finish, including when only one test class is run. Each test attaches a screenshot.

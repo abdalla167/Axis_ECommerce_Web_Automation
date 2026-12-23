@@ -7,12 +7,16 @@ import pages.LoginPage;
 import pages.RegisterPage;
 import utilities.ConfigReader;
 import utilities.TestData;
+import listeners.AllureReportListener;
+import listeners.TestListener;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.asserts.SoftAssert;
 
+@Listeners({TestListener.class, AllureReportListener.class})
 public abstract class BaseTest {
 
     protected WebDriver driver;

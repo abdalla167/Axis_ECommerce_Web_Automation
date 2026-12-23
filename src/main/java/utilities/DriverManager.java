@@ -21,7 +21,8 @@ public final class DriverManager {
         }
 
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--window-size=1440,1200");
+        options.addArguments("--window-size=1920,1080");
+        options.addArguments("--start-maximized");
         options.addArguments("--disable-gpu");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
@@ -41,6 +42,7 @@ public final class DriverManager {
         }
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
         driver.manage().timeouts().implicitlyWait(Duration.ZERO);
+        driver.manage().window().maximize();
         DRIVER.set(driver);
     }
 
