@@ -64,12 +64,6 @@ Selenium Manager downloads the matching ChromeDriver automatically.
 mvn test
 ```
 
-`mvn test` runs the tests only. To run the tests and build the Allure report:
-
-```bash
-mvn verify
-```
-
 The browser is visible by default. To run without opening a Chrome window:
 
 ```bash
@@ -78,26 +72,10 @@ mvn test -Dheadless=true
 
 ## Allure report
 
-`mvn test` writes the raw Allure results. It does not build the HTML report.
+When the run finishes, open this file in the browser:
 
-To run the tests and build the report:
-
-```bash
-mvn verify
+```text
+reports/AllureReport.html
 ```
 
-The HTML report is written to `reports/allure-report/index.html`.
-
-To open that report in the browser:
-
-```bash
-mvn io.qameta.allure:allure-maven:serve
-```
-
-If the Allure command line tool is installed, you can also run:
-
-```bash
-allure serve target/allure-results
-```
-
-Each test attaches a screenshot.
+The file is created automatically after `mvn test` or after running `testng.xml`. Each test attaches a screenshot.

@@ -78,15 +78,6 @@
                     <resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
                     <reportDirectory>${project.basedir}/reports/allure-report</reportDirectory>
                 </configuration>
-                <executions>
-                    <execution>
-                        <id>generate-allure-report</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>report</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>

@@ -3,6 +3,7 @@
 <suite name="Tealium Ecommerce Suite" verbose="1">
     <listeners>
         <listener class-name="listeners.TestListener"/>
+        <listener class-name="listeners.AllureReportListener"/>
     </listeners>
     <test name="Registration, Login, and Cart">
         <classes>
