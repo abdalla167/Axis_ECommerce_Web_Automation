@@ -45,7 +45,7 @@ pom.xml
 
 - **Test Cases**: 15 cases, 5 for registration, 5 for login, and 5 for the cart, with description, pre-conditions, steps, test data, and expected results
 - **Register**: registration values the automated tests read at runtime
-- **Login**: login values the automated tests read at runtime
+- **Login**: login values the automated tests read at runtime, including the registered account used by the valid-login and invalid-password cases
 - **Cart**: product, color, size, and cart values the automated tests read at runtime
 
 A value of `UNIQUE` in the email column means the test creates a new email for that run.

@@ -1,6 +1,7 @@
 package tests;
 
 import base.BaseTest;
+import utilities.ConfigReader;
 import utilities.TestData;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -8,6 +9,7 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.util.List;
@@ -16,24 +18,46 @@ import java.util.List;
 @Feature("User Login")
 public class LoginTests extends BaseTest {
 
+    @BeforeClass(alwaysRun = true)
+    public void prepareLoginAccount() {
+        TestData loginData = TestData.forKey("LOGIN_VALID");
+
+        driver.get(ConfigReader.get("baseUrl"));
+        homePage.dismissSiteOverlays();
+        if (canLogin(loginData)) {
+            logout();
+            return;
+        }
+
+        homePage.openRegisterPage();
+        registerPage.register(
+                loginData.get("firstName"),
+                loginData.get("lastName"),
+                loginData.email(),
+                loginData.get("password"),
+                loginData.get("password")
+        );
+        if (!accountPage.isDashboardOpen() && !canLogin(loginData)) {
+            throw new IllegalStateException("The login account from the Login sheet could not be prepared.");
+        }
+        logout();
+    }
+
     @Test(description = "TC01 - Log in with valid credentials")
     @Story("Successful login")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Validate that a user can log in with valid credentials.")
     public void shouldLoginWithValidCredentials() {
-        TestData accountData = TestData.forKey("REG_VALID");
         TestData loginData = TestData.forKey("LOGIN_VALID");
-        String email = registerNewAccount(accountData);
-        logout();
 
         homePage.openLoginPage();
-        loginPage.enterEmail(email);
+        loginPage.enterEmail(loginData.email());
         loginPage.enterPassword(loginData.get("password"));
         loginPage.clickLogin();
 
         softAssert.assertTrue(accountPage.isDashboardOpen(), "User should be redirected to My Dashboard after login.");
         softAssert.assertTrue(
-                accountPage.welcomeMessage().toLowerCase().contains(accountData.get("firstName").toLowerCase()),
+                accountPage.welcomeMessage().toLowerCase().contains(loginData.get("firstName").toLowerCase()),
                 "The welcome message should include the logged-in user's name."
         );
         softAssert.assertAll();
@@ -44,13 +68,10 @@ public class LoginTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that the application shows an error for an invalid login attempt.")
     public void shouldShowErrorForInvalidLogin() {
-        TestData accountData = TestData.forKey("REG_VALID");
         TestData invalidData = TestData.forKey("LOGIN_INVALID");
-        String email = registerNewAccount(accountData);
-        logout();
 
         homePage.openLoginPage();
-        loginPage.enterEmail(email);
+        loginPage.enterEmail(invalidData.email());
         loginPage.enterPassword(invalidData.get("password"));
         loginPage.clickLogin();
 
@@ -121,5 +142,13 @@ public class LoginTests extends BaseTest {
                 "An invalid login message should be displayed."
         );
         softAssert.assertAll();
+    }
+
+    private boolean canLogin(TestData loginData) {
+        homePage.openLoginPage();
+        loginPage.enterEmail(loginData.email());
+        loginPage.enterPassword(loginData.get("password"));
+        loginPage.clickLogin();
+        return accountPage.isDashboardOpen();
     }
 }
