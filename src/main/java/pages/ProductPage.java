@@ -66,7 +66,7 @@ public class ProductPage extends BasePage {
     }
 
     public List<String> validationMessages() {
-        visible(validationMessages);
+        waitUntilDisplayed(validationMessages);
         return driver.findElements(validationMessages).stream()
                 .filter(element -> element.isDisplayed())
                 .map(element -> element.getText().trim())

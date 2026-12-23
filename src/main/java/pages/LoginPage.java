@@ -40,11 +40,12 @@ public class LoginPage extends BasePage {
     }
 
     public String errorMessage() {
-        return textOf(errorMessage);
+        waitUntilDisplayed(errorMessage);
+        return isDisplayed(errorMessage) ? textOf(errorMessage) : "";
     }
 
     public List<String> validationMessages() {
-        visible(validationMessages);
+        waitUntilDisplayed(validationMessages);
         return driver.findElements(validationMessages).stream()
                 .filter(element -> element.isDisplayed())
                 .map(element -> element.getText().trim())
@@ -53,7 +54,11 @@ public class LoginPage extends BasePage {
     }
 
     public boolean isLoginPageOpen() {
-        return currentUrl().contains("/customer/account/login")
-                && textOf(pageHeading).toLowerCase().contains("login");
+        try {
+            return currentUrl().contains("/customer/account/login")
+                    && textOf(pageHeading).toLowerCase().contains("login");
+        } catch (org.openqa.selenium.TimeoutException exception) {
+            return false;
+        }
     }
 }

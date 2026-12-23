@@ -3,6 +3,7 @@ package base;
 import utilities.ConfigReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -50,6 +51,14 @@ public abstract class BasePage {
     protected WebElement visible(By locator) {
         dismissSiteOverlays();
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    protected void waitUntilDisplayed(By locator) {
+        try {
+            visible(locator);
+        } catch (TimeoutException ignored) {
+            // The assertion reports the missing element.
+        }
     }
 
     protected WebElement clickable(By locator) {

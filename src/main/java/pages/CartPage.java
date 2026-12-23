@@ -20,12 +20,17 @@ public class CartPage extends BasePage {
     }
 
     public boolean isCartPageOpen() {
-        return currentUrl().contains("/checkout/cart")
-                && textOf(pageHeading).equalsIgnoreCase("Shopping Cart");
+        try {
+            return currentUrl().contains("/checkout/cart")
+                    && textOf(pageHeading).equalsIgnoreCase("Shopping Cart");
+        } catch (org.openqa.selenium.TimeoutException exception) {
+            return false;
+        }
     }
 
     public String successMessage() {
-        return textOf(successMessage);
+        waitUntilDisplayed(successMessage);
+        return isDisplayed(successMessage) ? textOf(successMessage) : "";
     }
 
     public boolean containsProduct(String productName) {
@@ -47,12 +52,16 @@ public class CartPage extends BasePage {
     }
 
     public boolean isCartEmpty() {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(emptyCartMessage));
-        return textOf(pageHeading).equalsIgnoreCase("Shopping Cart is Empty")
-                && textOf(emptyCartMessage).contains("You have no items in your shopping cart.");
+        try {
+            wait.until(ExpectedConditions.visibilityOfElementLocated(emptyCartMessage));
+            return textOf(pageHeading).equalsIgnoreCase("Shopping Cart is Empty")
+                    && textOf(emptyCartMessage).contains("You have no items in your shopping cart.");
+        } catch (org.openqa.selenium.TimeoutException exception) {
+            return false;
+        }
     }
 
     public String emptyCartMessage() {
-        return textOf(emptyCartMessage);
+        return isDisplayed(emptyCartMessage) ? textOf(emptyCartMessage) : "";
     }
 }

@@ -3,6 +3,7 @@ package pages;
 import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class AccountPage extends BasePage {
@@ -23,19 +24,24 @@ public class AccountPage extends BasePage {
     }
 
     public boolean isDashboardOpen() {
-        waitUntilDashboardIsOpen();
-        return textOf(dashboardHeading).equalsIgnoreCase("My Dashboard");
+        try {
+            waitUntilDashboardIsOpen();
+            return textOf(dashboardHeading).equalsIgnoreCase("My Dashboard");
+        } catch (TimeoutException exception) {
+            return false;
+        }
     }
 
     public String successMessage() {
-        return textOf(successMessage);
+        return hasSuccessMessage() ? textOf(successMessage) : "";
     }
 
     public boolean hasSuccessMessage() {
+        waitUntilDisplayed(successMessage);
         return isDisplayed(successMessage);
     }
 
     public String welcomeMessage() {
-        return textOf(welcomeMessage);
+        return isDisplayed(welcomeMessage) ? textOf(welcomeMessage) : "";
     }
 }

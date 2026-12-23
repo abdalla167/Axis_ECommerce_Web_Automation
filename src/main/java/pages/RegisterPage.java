@@ -58,11 +58,12 @@ public class RegisterPage extends BasePage {
     }
 
     public String errorMessage() {
-        return textOf(errorMessage);
+        waitUntilDisplayed(errorMessage);
+        return isDisplayed(errorMessage) ? textOf(errorMessage) : "";
     }
 
     public List<String> validationMessages() {
-        visible(validationMessages);
+        waitUntilDisplayed(validationMessages);
         return driver.findElements(validationMessages).stream()
                 .filter(element -> element.isDisplayed())
                 .map(element -> element.getText().trim())
@@ -71,7 +72,11 @@ public class RegisterPage extends BasePage {
     }
 
     public boolean isRegisterPageOpen() {
-        return currentUrl().contains("/customer/account/create")
-                && textOf(pageHeading).toLowerCase().contains("create an account");
+        try {
+            return currentUrl().contains("/customer/account/create")
+                    && textOf(pageHeading).toLowerCase().contains("create an account");
+        } catch (org.openqa.selenium.TimeoutException exception) {
+            return false;
+        }
     }
 }
