@@ -33,7 +33,7 @@ public class LoginPage extends BasePage {
         dismissSiteOverlays();
     }
 
-    public void login(String email, String password) {
+    public void loginWithValidCredentials(String email, String password) {
         enterEmail(email);
         enterPassword(password);
         clickLogin();

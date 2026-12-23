@@ -27,7 +27,7 @@ public class CartTests extends BaseTest {
         driver.get(ConfigReader.get("baseUrl"));
         homePage.dismissSiteOverlays();
         homePage.openLoginPage();
-        loginPage.login(loginData.email(), loginData.get("password"));
+        loginPage.loginWithValidCredentials(loginData.email(), loginData.get("password"));
         accountPage.waitUntilDashboardIsOpen();
     }
 
