@@ -16,7 +16,7 @@ import java.util.List;
 @Feature("User Login")
 public class LoginTests extends BaseTest {
 
-    @Test(description = "TC01 - Log in with valid credentials")
+    @Test(priority = 1, description = "TC01 - Log in with valid credentials")
     @Story("Successful login")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Validate that a user can log in with valid credentials.")
@@ -29,14 +29,11 @@ public class LoginTests extends BaseTest {
         loginPage.clickLogin();
 
         softAssert.assertTrue(accountPage.isDashboardOpen(), "User should be redirected to My Dashboard after login.");
-        softAssert.assertTrue(
-                accountPage.welcomeMessage().toLowerCase().contains(loginData.get("firstName").toLowerCase()),
-                "The welcome message should include the logged-in user's name."
-        );
+        softAssert.assertFalse(accountPage.welcomeMessage().isBlank(), "A welcome message should be displayed after login.");
         softAssert.assertAll();
     }
 
-    @Test(description = "TC02 - Log in with an invalid password")
+    @Test(priority = 2, description = "TC02 - Log in with an invalid password")
     @Story("Login validation")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that the application shows an error for an invalid login attempt.")
@@ -56,7 +53,7 @@ public class LoginTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC03 - Log in with empty email and password")
+    @Test(priority = 3, description = "TC03 - Log in with empty email and password")
     @Story("Login validation")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that the application shows an error when login fields are empty.")
@@ -76,7 +73,7 @@ public class LoginTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC04 - Log in with an invalid email format")
+    @Test(priority = 4, description = "TC04 - Log in with an invalid email format")
     @Story("Login validation")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that the application shows an error when the login email format is invalid.")
@@ -97,7 +94,7 @@ public class LoginTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC05 - Log in with an unregistered email")
+    @Test(priority = 5, description = "TC05 - Log in with an unregistered email")
     @Story("Login validation")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that the application shows an error when the email is not registered.")

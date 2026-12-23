@@ -33,7 +33,7 @@ public class CartTests extends BaseTest {
         homePage.openHomePage();
     }
 
-    @Test(description = "TC01 - Open Shoes from Accessories")
+    @Test(priority = 1, description = "TC01 - Open Shoes from Accessories")
     @Story("Add product from Accessories to Shopping Cart")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Validate that hovering over Accessories and choosing Shoes opens the Shoes page.")
@@ -47,7 +47,7 @@ public class CartTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC02 - Sort shoes by price")
+    @Test(priority = 2, description = "TC02 - Sort shoes by price")
     @Story("Add product from Accessories to Shopping Cart")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that shoes can be sorted by price from low to high.")
@@ -61,7 +61,7 @@ public class CartTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC03 - Select color and size")
+    @Test(priority = 3, description = "TC03 - Select color and size")
     @Story("Add product from Accessories to Shopping Cart")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Validate that the selected color and size are highlighted on the Dorian shoes page.")
@@ -84,7 +84,7 @@ public class CartTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC04 - Add Dorian shoes to the cart")
+    @Test(priority = 4, description = "TC04 - Add Dorian shoes to the cart")
     @Story("Add product from Accessories to Shopping Cart")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Validate that Dorian shoes can be added to the shopping cart.")
@@ -108,7 +108,7 @@ public class CartTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC05 - Remove Dorian shoes from the cart")
+    @Test(priority = 5, description = "TC05 - Remove Dorian shoes from the cart")
     @Story("Shopping cart")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that Dorian shoes can be removed from the shopping cart.")
@@ -134,7 +134,7 @@ public class CartTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC06 - Add Dorian shoes without color and size")
+    @Test(priority = 6, description = "TC06 - Add Dorian shoes without color and size")
     @Story("Cart validation")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that Dorian shoes cannot be added until color and size are selected.")
@@ -157,7 +157,7 @@ public class CartTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC07 - Show selected color and size in the cart")
+    @Test(priority = 7, description = "TC07 - Show selected color and size in the cart")
     @Story("Add product from Accessories to Shopping Cart")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that the cart shows the color and size selected for Dorian shoes.")
@@ -179,7 +179,7 @@ public class CartTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC08 - Increase quantity when the same shoes are added twice")
+    @Test(priority = 8, description = "TC08 - Increase quantity when the same shoes are added twice")
     @Story("Add product from Accessories to Shopping Cart")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that adding the same Dorian shoes twice increases the cart quantity.")

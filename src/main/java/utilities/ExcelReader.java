@@ -30,20 +30,33 @@ public final class ExcelReader {
                     throw new IllegalStateException("Sheet was not found: " + sheetName);
                 }
                 Row headerRow = sheet.getRow(0);
+                StringBuilder foundKeys = new StringBuilder();
                 for (int rowIndex = 1; rowIndex <= sheet.getLastRowNum(); rowIndex++) {
                     Row row = sheet.getRow(rowIndex);
                     if (row == null) {
                         continue;
                     }
-                    if (dataKey.equals(cellValue(row.getCell(0)))) {
+                    String rowKey = cellValue(row.getCell(0));
+                    if (rowKey.isEmpty()) {
+                        continue;
+                    }
+                    if (foundKeys.length() > 0) {
+                        foundKeys.append(", ");
+                    }
+                    foundKeys.append(rowKey);
+                    if (dataKey.equals(rowKey)) {
                         return toMap(headerRow, row);
                     }
                 }
+                throw new IllegalStateException(
+                        "No test data row found for key: " + dataKey
+                                + " on sheet " + sheetName
+                                + ". Keys found: " + (foundKeys.length() == 0 ? "none" : foundKeys)
+                );
             }
         } catch (IOException exception) {
             throw new IllegalStateException("Unable to read test data from " + resourcePath, exception);
         }
-        throw new IllegalStateException("No test data row found for key: " + dataKey);
     }
 
     private static Map<String, String> toMap(Row headerRow, Row row) {

@@ -17,7 +17,7 @@ import java.util.List;
 @Feature("User Registration")
 public class RegisterTests extends BaseTest {
 
-    @Test(description = "TC01 - Register with valid credentials")
+    @Test(priority = 1, description = "TC01 - Register with valid credentials")
     @Story("Successful registration")
     @Severity(SeverityLevel.CRITICAL)
     @Description("Validate that a user can successfully register with valid credentials.")
@@ -42,7 +42,7 @@ public class RegisterTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC02 - Register with missing required fields")
+    @Test(priority = 2, description = "TC02 - Register with missing required fields")
     @Story("Registration validation")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that the application shows an error when required registration fields are missing.")
@@ -62,7 +62,7 @@ public class RegisterTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC03 - Register with an invalid email format")
+    @Test(priority = 3, description = "TC03 - Register with an invalid email format")
     @Story("Registration validation")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that the application shows an error for an invalid email format.")
@@ -86,7 +86,7 @@ public class RegisterTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC04 - Register with passwords that do not match")
+    @Test(priority = 4, description = "TC04 - Register with passwords that do not match")
     @Story("Registration validation")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that registration is rejected when the password and confirm password are different.")
@@ -110,7 +110,7 @@ public class RegisterTests extends BaseTest {
         softAssert.assertAll();
     }
 
-    @Test(description = "TC05 - Register with an email that already exists")
+    @Test(priority = 5, description = "TC05 - Register with an email that already exists")
     @Story("Registration validation")
     @Severity(SeverityLevel.NORMAL)
     @Description("Validate that the application rejects registration with an email that is already registered.")
