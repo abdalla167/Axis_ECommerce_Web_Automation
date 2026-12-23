@@ -6,7 +6,7 @@ The suite covers 15 test cases, 5 for each feature:
 
 - User registration: valid registration, missing fields, invalid email, password mismatch, and an email that is already registered
 - User login: valid login, invalid password, empty fields, invalid email, and an unregistered email
-- Shopping cart: the Accessories flow that adds Dorian shoes, missing color and size, selected options in the cart, quantity after a second add, and removing the product
+- Shopping cart: open Shoes from Accessories, sort by price, select color and size, add Dorian shoes to the cart, and remove the product
 
 ## Why this stack
 
