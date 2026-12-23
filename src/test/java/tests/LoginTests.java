@@ -56,7 +56,7 @@ public class LoginTests extends BaseTest {
 
         softAssert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
         softAssert.assertTrue(
-                loginPage.errorMessage().contains(invalidData.get("expectedMessage")),
+                loginPage.errorMessage().contains(invalidData.expectedMessage()),
                 "An invalid login message should be displayed."
         );
         softAssert.assertAll();
@@ -76,7 +76,7 @@ public class LoginTests extends BaseTest {
         softAssert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
         softAssert.assertFalse(messages.isEmpty(), "Required-field messages should be displayed.");
         softAssert.assertTrue(
-                messages.stream().allMatch(message -> message.contains(data.get("expectedMessage"))),
+                messages.stream().allMatch(message -> message.contains(data.expectedMessage())),
                 "Each validation message should say the field is required."
         );
         softAssert.assertAll();
@@ -97,7 +97,7 @@ public class LoginTests extends BaseTest {
         List<String> messages = loginPage.validationMessages();
         softAssert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
         softAssert.assertTrue(
-                messages.stream().anyMatch(message -> message.contains(data.get("expectedMessage"))),
+                messages.stream().anyMatch(message -> message.contains(data.expectedMessage())),
                 "An invalid email message should be displayed."
         );
         softAssert.assertAll();
@@ -117,7 +117,7 @@ public class LoginTests extends BaseTest {
 
         softAssert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
         softAssert.assertTrue(
-                loginPage.errorMessage().contains(data.get("expectedMessage")),
+                loginPage.errorMessage().contains(data.expectedMessage()),
                 "An invalid login message should be displayed."
         );
         softAssert.assertAll();

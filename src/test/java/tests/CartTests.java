@@ -58,7 +58,7 @@ public class CartTests extends BaseTest {
         productDetailsPage.addToCart();
         softAssert.assertTrue(cartPage.isCartPageOpen(), "User should be redirected to the shopping cart.");
         softAssert.assertTrue(
-                cartPage.successMessage().contains(data.get("expectedMessage")),
+                cartPage.successMessage().contains(data.expectedMessage()),
                 "A confirmation message should say the product was added."
         );
         softAssert.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
@@ -80,7 +80,7 @@ public class CartTests extends BaseTest {
         softAssert.assertTrue(productDetailsPage.isProductPageOpen(), "User should stay on the product details page.");
         softAssert.assertFalse(messages.isEmpty(), "Required option messages should be displayed.");
         softAssert.assertTrue(
-                messages.stream().allMatch(message -> message.contains(data.get("expectedMessage"))),
+                messages.stream().allMatch(message -> message.contains(data.expectedMessage())),
                 "Each validation message should say the option is required."
         );
         softAssert.assertAll();
@@ -145,7 +145,7 @@ public class CartTests extends BaseTest {
 
         softAssert.assertTrue(cartPage.isCartEmpty(), "The shopping cart should be empty after the product is removed.");
         softAssert.assertTrue(
-                cartPage.emptyCartMessage().contains(data.get("expectedMessage")),
+                cartPage.emptyCartMessage().contains(data.expectedMessage()),
                 "The empty cart message should be displayed."
         );
         softAssert.assertAll();

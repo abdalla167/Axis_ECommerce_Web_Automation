@@ -37,6 +37,14 @@ public final class TestData {
         return values.getOrDefault(column, "");
     }
 
+    public String expectedMessage() {
+        String message = get("expectedMessage");
+        if (message.isBlank()) {
+            throw new AssertionError("expectedMessage is empty in the test data.");
+        }
+        return message;
+    }
+
     public String email() {
         String email = get("email");
         if ("UNIQUE".equalsIgnoreCase(email)) {
