@@ -53,21 +53,30 @@ A value of `UNIQUE` in the email column means the test creates a new email for t
 ## Requirements
 
 - Java 21 or newer
-- Maven 3.8 or newer
 - Google Chrome
+
+Maven does not need to be installed. The project includes the Maven Wrapper.
 
 Selenium Manager downloads the matching ChromeDriver automatically.
 
 ## Run the tests
 
+On Windows PowerShell:
+
+```powershell
+.\mvnw.cmd test
+```
+
+On macOS or Linux:
+
 ```bash
-mvn test
+./mvnw test
 ```
 
 The browser is visible by default. To run without opening a Chrome window:
 
-```bash
-mvn test -Dheadless=true
+```powershell
+.\mvnw.cmd test -Dheadless=true
 ```
 
 ## Allure report
@@ -78,4 +87,4 @@ When the run finishes, open this file in the browser:
 reports/AllureReport.html
 ```
 
-The file is created automatically after `mvn test` or after running `testng.xml`. Each test attaches a screenshot.
+The file is created automatically after the tests finish. Each test attaches a screenshot.
