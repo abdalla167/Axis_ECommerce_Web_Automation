@@ -1,6 +1,7 @@
 package tests;
 
 import base.BaseTest;
+import utilities.ConfigReader;
 import utilities.TestData;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -9,7 +10,10 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 import org.testng.Assert;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 
 import java.util.List;
 
@@ -17,18 +21,31 @@ import java.util.List;
 @Feature("Shopping Cart")
 public class CartTests extends BaseTest {
 
-    @Test(description = "TC01 - Add Dorian shoes to the cart")
-    @Story("Add product from Accessories to Shopping Cart")
-    @Severity(SeverityLevel.CRITICAL)
-    @Description("Validate login, Accessories navigation, price sorting, product options, and add to cart.")
-    public void shouldAddShoesFromAccessoriesToCart() {
-        TestData data = TestData.forKey("CART_SHOES");
+    @BeforeClass(alwaysRun = true)
+    public void loginOnce() {
         TestData loginData = TestData.forKey("LOGIN_VALID");
-
+        driver.get(ConfigReader.get("baseUrl"));
+        homePage.dismissSiteOverlays();
         homePage.openLoginPage();
         loginPage.login(loginData.email(), loginData.get("password"));
         Assert.assertTrue(accountPage.isDashboardOpen(), "User should be logged in and redirected to My Dashboard.");
+    }
+
+    @Override
+    @BeforeMethod(alwaysRun = true)
+    public void setUp() {
+        softAssert = new SoftAssert();
         cartPage.emptyCart();
+        driver.get(ConfigReader.get("baseUrl"));
+        homePage.dismissSiteOverlays();
+    }
+
+    @Test(description = "TC01 - Add Dorian shoes to the cart")
+    @Story("Add product from Accessories to Shopping Cart")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Validate Accessories navigation, price sorting, product options, and add to cart.")
+    public void shouldAddShoesFromAccessoriesToCart() {
+        TestData data = TestData.forKey("CART_SHOES");
 
         homePage.hoverAccessories();
         Assert.assertTrue(homePage.isAccessoriesDropdownDisplayed(), "Accessories dropdown menu should be displayed.");
@@ -69,12 +86,6 @@ public class CartTests extends BaseTest {
     @Description("Validate that the product cannot be added to the cart until color and size are selected.")
     public void shouldShowErrorWhenColorAndSizeAreMissing() {
         TestData data = TestData.forKey("CART_MISSING_OPTIONS");
-        TestData loginData = TestData.forKey("LOGIN_VALID");
-
-        homePage.openLoginPage();
-        loginPage.login(loginData.email(), loginData.get("password"));
-        Assert.assertTrue(accountPage.isDashboardOpen(), "User should be logged in and redirected to My Dashboard.");
-        cartPage.emptyCart();
 
         homePage.hoverAccessories();
         homePage.openShoesFromAccessories();
@@ -100,12 +111,6 @@ public class CartTests extends BaseTest {
     @Description("Validate that the cart shows the color and size selected on the product page.")
     public void shouldShowSelectedColorAndSizeInCart() {
         TestData data = TestData.forKey("CART_SIZE_9");
-        TestData loginData = TestData.forKey("LOGIN_VALID");
-
-        homePage.openLoginPage();
-        loginPage.login(loginData.email(), loginData.get("password"));
-        Assert.assertTrue(accountPage.isDashboardOpen(), "User should be logged in and redirected to My Dashboard.");
-        cartPage.emptyCart();
 
         homePage.hoverAccessories();
         homePage.openShoesFromAccessories();
@@ -133,12 +138,6 @@ public class CartTests extends BaseTest {
     @Description("Validate that adding the same shoes twice increases the cart quantity.")
     public void shouldIncreaseQuantityWhenSameShoesAreAddedTwice() {
         TestData data = TestData.forKey("CART_QTY");
-        TestData loginData = TestData.forKey("LOGIN_VALID");
-
-        homePage.openLoginPage();
-        loginPage.login(loginData.email(), loginData.get("password"));
-        Assert.assertTrue(accountPage.isDashboardOpen(), "User should be logged in and redirected to My Dashboard.");
-        cartPage.emptyCart();
 
         homePage.hoverAccessories();
         homePage.openShoesFromAccessories();
@@ -171,12 +170,6 @@ public class CartTests extends BaseTest {
     @Description("Validate that a product added from Accessories can be removed from the shopping cart.")
     public void shouldRemoveShoesFromCart() {
         TestData data = TestData.forKey("CART_REMOVE");
-        TestData loginData = TestData.forKey("LOGIN_VALID");
-
-        homePage.openLoginPage();
-        loginPage.login(loginData.email(), loginData.get("password"));
-        Assert.assertTrue(accountPage.isDashboardOpen(), "User should be logged in and redirected to My Dashboard.");
-        cartPage.emptyCart();
 
         homePage.hoverAccessories();
         homePage.openShoesFromAccessories();
