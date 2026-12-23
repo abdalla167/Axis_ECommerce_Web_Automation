@@ -8,7 +8,8 @@ import pages.RegisterPage;
 import utilities.ConfigReader;
 import utilities.TestData;
 import org.openqa.selenium.WebDriver;
-import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.asserts.SoftAssert;
 
@@ -21,15 +22,20 @@ public abstract class BaseTest {
     protected AccountPage accountPage;
     protected SoftAssert softAssert;
 
-    @BeforeMethod(alwaysRun = true)
-    public void setUp() {
-        softAssert = new SoftAssert();
+    @BeforeClass(alwaysRun = true)
+    public void startBrowser() {
         DriverManager.startDriver();
         driver = DriverManager.getDriver();
         homePage = new HomePage(driver);
         registerPage = new RegisterPage(driver);
         loginPage = new LoginPage(driver);
         accountPage = new AccountPage(driver);
+    }
+
+    @BeforeMethod(alwaysRun = true)
+    public void setUp() {
+        softAssert = new SoftAssert();
+        driver.manage().deleteAllCookies();
         driver.get(ConfigReader.get("baseUrl"));
         homePage.dismissSiteOverlays();
     }
@@ -42,7 +48,7 @@ public abstract class BaseTest {
         }
     }
 
-    @AfterMethod(alwaysRun = true)
+    @AfterClass(alwaysRun = true)
     public void tearDown() {
         DriverManager.quitDriver();
     }

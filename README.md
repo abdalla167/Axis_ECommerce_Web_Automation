@@ -73,7 +73,7 @@ On macOS or Linux:
 ./mvnw test
 ```
 
-The browser is visible by default. To run without opening a Chrome window:
+The browser is visible by default. Chrome opens once for each test class and closes after that class finishes. To run without opening a Chrome window:
 
 ```powershell
 .\mvnw.cmd test -Dheadless=true
