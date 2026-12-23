@@ -1,6 +1,7 @@
 package pages;
 
 import base.BasePage;
+import utilities.ConfigReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -17,6 +18,21 @@ public class CartPage extends BasePage {
 
     public CartPage(WebDriver driver) {
         super(driver);
+    }
+
+    public void open() {
+        driver.get(ConfigReader.get("baseUrl") + "checkout/cart/");
+        dismissSiteOverlays();
+    }
+
+    public void emptyCart() {
+        open();
+        while (!driver.findElements(removeItemLink).isEmpty()) {
+            int itemsBeforeRemove = driver.findElements(removeItemLink).size();
+            removeItem();
+            wait.until(driver -> driver.findElements(removeItemLink).size() < itemsBeforeRemove
+                    || !driver.findElements(emptyCartMessage).isEmpty());
+        }
     }
 
     public boolean isCartPageOpen() {

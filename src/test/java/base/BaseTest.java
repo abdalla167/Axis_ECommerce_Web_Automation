@@ -2,11 +2,13 @@ package base;
 
 import utilities.DriverManager;
 import pages.AccountPage;
+import pages.CartPage;
 import pages.HomePage;
 import pages.LoginPage;
+import pages.ProductPage;
 import pages.RegisterPage;
+import pages.ShoesPage;
 import utilities.ConfigReader;
-import utilities.TestData;
 import io.qameta.allure.Allure;
 import listeners.AllureReportListener;
 import org.openqa.selenium.OutputType;
@@ -34,6 +36,9 @@ public abstract class BaseTest implements IHookable {
     protected RegisterPage registerPage;
     protected LoginPage loginPage;
     protected AccountPage accountPage;
+    protected ShoesPage shoesPage;
+    protected ProductPage productDetailsPage;
+    protected CartPage cartPage;
     protected SoftAssert softAssert;
 
     @BeforeClass(alwaysRun = true)
@@ -44,6 +49,9 @@ public abstract class BaseTest implements IHookable {
         registerPage = new RegisterPage(driver);
         loginPage = new LoginPage(driver);
         accountPage = new AccountPage(driver);
+        shoesPage = new ShoesPage(driver);
+        productDetailsPage = new ProductPage(driver);
+        cartPage = new CartPage(driver);
     }
 
     @BeforeMethod(alwaysRun = true)
@@ -88,14 +96,6 @@ public abstract class BaseTest implements IHookable {
     @AfterClass(alwaysRun = true)
     public void tearDown() {
         DriverManager.quitDriver();
-    }
-
-    protected String registerNewAccount(TestData data) {
-        String email = data.email();
-        homePage.openRegisterPage();
-        registerPage.register(data.get("firstName"), data.get("lastName"), email, data.get("password"), data.get("confirmPassword"));
-        accountPage.waitUntilDashboardIsOpen();
-        return email;
     }
 
     protected void logout() {
