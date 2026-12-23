@@ -1,7 +1,6 @@
 package tests;
 
 import base.BaseTest;
-import utilities.ConfigReader;
 import utilities.TestData;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -9,7 +8,6 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.util.List;
@@ -17,31 +15,6 @@ import java.util.List;
 @Epic("Tealium Ecommerce Demo")
 @Feature("User Login")
 public class LoginTests extends BaseTest {
-
-    @BeforeClass(alwaysRun = true)
-    public void prepareLoginAccount() {
-        TestData loginData = TestData.forKey("LOGIN_VALID");
-
-        driver.get(ConfigReader.get("baseUrl"));
-        homePage.dismissSiteOverlays();
-        if (canLogin(loginData)) {
-            logout();
-            return;
-        }
-
-        homePage.openRegisterPage();
-        registerPage.register(
-                loginData.get("firstName"),
-                loginData.get("lastName"),
-                loginData.email(),
-                loginData.get("password"),
-                loginData.get("password")
-        );
-        if (!accountPage.isDashboardOpen() && !canLogin(loginData)) {
-            throw new IllegalStateException("The login account from the Login sheet could not be prepared.");
-        }
-        logout();
-    }
 
     @Test(description = "TC01 - Log in with valid credentials")
     @Story("Successful login")
@@ -142,13 +115,5 @@ public class LoginTests extends BaseTest {
                 "An invalid login message should be displayed."
         );
         softAssert.assertAll();
-    }
-
-    private boolean canLogin(TestData loginData) {
-        homePage.openLoginPage();
-        loginPage.enterEmail(loginData.email());
-        loginPage.enterPassword(loginData.get("password"));
-        loginPage.clickLogin();
-        return accountPage.isDashboardOpen();
     }
 }
