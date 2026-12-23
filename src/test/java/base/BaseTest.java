@@ -7,17 +7,27 @@ import pages.LoginPage;
 import pages.RegisterPage;
 import utilities.ConfigReader;
 import utilities.TestData;
+import io.qameta.allure.Allure;
 import listeners.AllureReportListener;
-import listeners.TestListener;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
+import org.testng.IHookCallBack;
+import org.testng.IHookable;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.asserts.SoftAssert;
 
-@Listeners({TestListener.class, AllureReportListener.class})
-public abstract class BaseTest {
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+@Listeners(AllureReportListener.class)
+public abstract class BaseTest implements IHookable {
 
     protected WebDriver driver;
     protected HomePage homePage;
@@ -49,6 +59,29 @@ public abstract class BaseTest {
             softAssert.assertAll();
         } finally {
             softAssert = new SoftAssert();
+        }
+    }
+
+    @Override
+    public void run(IHookCallBack callBack, ITestResult testResult) {
+        callBack.runTestMethod(testResult);
+        attachScreenshot(testResult);
+    }
+
+    private void attachScreenshot(ITestResult result) {
+        if (driver == null) {
+            return;
+        }
+        String name = result.getThrowable() == null ? "Success screenshot" : "Failure screenshot";
+        try {
+            byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+            Allure.addAttachment(name, "image/png", new ByteArrayInputStream(screenshot), "png");
+            Path screenshotsDir = Path.of("screenshots");
+            Files.createDirectories(screenshotsDir);
+            String fileName = name.replace(' ', '-').toLowerCase() + "-" + System.currentTimeMillis() + ".png";
+            Files.write(screenshotsDir.resolve(fileName), screenshot);
+        } catch (RuntimeException | IOException ignored) {
+            // A missing screenshot should not hide the test result.
         }
     }
 
