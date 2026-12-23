@@ -10,7 +10,6 @@ import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import org.testng.asserts.SoftAssert;
 
 import java.util.List;
 
@@ -34,14 +33,13 @@ public class RegisterTests extends BaseTest {
         registerPage.enterConfirmPassword(data.get("confirmPassword"));
         registerPage.clickRegister();
 
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(accountPage.isDashboardOpen(), "User should land on My Dashboard after registration.");
-        softly.assertTrue(accountPage.hasSuccessMessage(), "A registration success message should be displayed.");
-        softly.assertTrue(
+        softAssert.assertTrue(accountPage.isDashboardOpen(), "User should land on My Dashboard after registration.");
+        softAssert.assertTrue(accountPage.hasSuccessMessage(), "A registration success message should be displayed.");
+        softAssert.assertTrue(
                 accountPage.successMessage().contains(data.get("expectedMessage")),
                 "Success message should confirm the registration."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 
     @Test(description = "TC02 - Register with missing required fields")
@@ -55,14 +53,13 @@ public class RegisterTests extends BaseTest {
         registerPage.clickRegister();
 
         List<String> messages = registerPage.validationMessages();
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
-        softly.assertFalse(messages.isEmpty(), "Required-field messages should be displayed.");
-        softly.assertTrue(
+        softAssert.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
+        softAssert.assertFalse(messages.isEmpty(), "Required-field messages should be displayed.");
+        softAssert.assertTrue(
                 messages.stream().allMatch(message -> message.contains(data.get("expectedMessage"))),
                 "Each validation message should say the field is required."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 
     @Test(description = "TC03 - Register with an invalid email format")
@@ -81,13 +78,12 @@ public class RegisterTests extends BaseTest {
         registerPage.clickRegister();
 
         List<String> messages = registerPage.validationMessages();
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
-        softly.assertTrue(
+        softAssert.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
+        softAssert.assertTrue(
                 messages.stream().anyMatch(message -> message.contains(data.get("expectedMessage"))),
                 "An invalid email message should be displayed."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 
     @Test(description = "TC04 - Register with passwords that do not match")
@@ -106,13 +102,12 @@ public class RegisterTests extends BaseTest {
         registerPage.clickRegister();
 
         List<String> messages = registerPage.validationMessages();
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
-        softly.assertTrue(
+        softAssert.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
+        softAssert.assertTrue(
                 messages.stream().anyMatch(message -> message.contains(data.get("expectedMessage"))),
                 "A password mismatch message should be displayed."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 
     @Test(description = "TC05 - Register with an email that already exists")
@@ -141,12 +136,11 @@ public class RegisterTests extends BaseTest {
         registerPage.enterConfirmPassword(data.get("confirmPassword"));
         registerPage.clickRegister();
 
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
-        softly.assertTrue(
+        softAssert.assertTrue(registerPage.isRegisterPageOpen(), "User should stay on the registration page.");
+        softAssert.assertTrue(
                 registerPage.errorMessage().contains(data.get("expectedMessage")),
                 "A duplicate email message should be displayed."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 }

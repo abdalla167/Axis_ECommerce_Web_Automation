@@ -10,6 +10,7 @@ import utilities.TestData;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.asserts.SoftAssert;
 
 public abstract class BaseTest {
 
@@ -18,9 +19,11 @@ public abstract class BaseTest {
     protected RegisterPage registerPage;
     protected LoginPage loginPage;
     protected AccountPage accountPage;
+    protected SoftAssert softAssert;
 
     @BeforeMethod(alwaysRun = true)
     public void setUp() {
+        softAssert = new SoftAssert();
         DriverManager.startDriver();
         driver = DriverManager.getDriver();
         homePage = new HomePage(driver);
@@ -29,6 +32,14 @@ public abstract class BaseTest {
         accountPage = new AccountPage(driver);
         driver.get(ConfigReader.get("baseUrl"));
         homePage.dismissSiteOverlays();
+    }
+
+    protected void assertAllAndContinue() {
+        try {
+            softAssert.assertAll();
+        } finally {
+            softAssert = new SoftAssert();
+        }
     }
 
     @AfterMethod(alwaysRun = true)

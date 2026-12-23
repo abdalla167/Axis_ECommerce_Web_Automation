@@ -13,7 +13,6 @@ import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import org.testng.asserts.SoftAssert;
 
 import java.util.List;
 
@@ -52,20 +51,18 @@ public class CartTests extends BaseTest {
 
         productDetailsPage.selectColor(data.get("color"));
         productDetailsPage.selectSize(data.get("size"));
-        SoftAssert productChecks = new SoftAssert();
-        productChecks.assertTrue(productDetailsPage.isColorSelected(data.get("color")), "Selected color should be highlighted.");
-        productChecks.assertTrue(productDetailsPage.isSizeSelected(data.get("size")), "Selected size should be highlighted.");
-        productChecks.assertAll();
+        softAssert.assertTrue(productDetailsPage.isColorSelected(data.get("color")), "Selected color should be highlighted.");
+        softAssert.assertTrue(productDetailsPage.isSizeSelected(data.get("size")), "Selected size should be highlighted.");
+        assertAllAndContinue();
 
         productDetailsPage.addToCart();
-        SoftAssert cartChecks = new SoftAssert();
-        cartChecks.assertTrue(cartPage.isCartPageOpen(), "User should be redirected to the shopping cart.");
-        cartChecks.assertTrue(
+        softAssert.assertTrue(cartPage.isCartPageOpen(), "User should be redirected to the shopping cart.");
+        softAssert.assertTrue(
                 cartPage.successMessage().contains(data.get("expectedMessage")),
                 "A confirmation message should say the product was added."
         );
-        cartChecks.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
-        cartChecks.assertAll();
+        softAssert.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
+        softAssert.assertAll();
     }
 
     @Test(description = "TC12 - Add Dorian shoes without color and size")
@@ -80,14 +77,13 @@ public class CartTests extends BaseTest {
         productDetailsPage.clickAddToCart();
 
         List<String> messages = productDetailsPage.validationMessages();
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(productDetailsPage.isProductPageOpen(), "User should stay on the product details page.");
-        softly.assertFalse(messages.isEmpty(), "Required option messages should be displayed.");
-        softly.assertTrue(
+        softAssert.assertTrue(productDetailsPage.isProductPageOpen(), "User should stay on the product details page.");
+        softAssert.assertFalse(messages.isEmpty(), "Required option messages should be displayed.");
+        softAssert.assertTrue(
                 messages.stream().allMatch(message -> message.contains(data.get("expectedMessage"))),
                 "Each validation message should say the option is required."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 
     @Test(description = "TC13 - Add Dorian shoes with size 9")
@@ -102,18 +98,16 @@ public class CartTests extends BaseTest {
 
         productDetailsPage.selectColor(data.get("color"));
         productDetailsPage.selectSize(data.get("size"));
-        SoftAssert productChecks = new SoftAssert();
-        productChecks.assertTrue(productDetailsPage.isColorSelected(data.get("color")), "Selected color should be highlighted.");
-        productChecks.assertTrue(productDetailsPage.isSizeSelected(data.get("size")), "Selected size should be highlighted.");
-        productChecks.assertAll();
+        softAssert.assertTrue(productDetailsPage.isColorSelected(data.get("color")), "Selected color should be highlighted.");
+        softAssert.assertTrue(productDetailsPage.isSizeSelected(data.get("size")), "Selected size should be highlighted.");
+        assertAllAndContinue();
 
         productDetailsPage.addToCart();
-        SoftAssert cartChecks = new SoftAssert();
-        cartChecks.assertTrue(cartPage.isCartPageOpen(), "User should be redirected to the shopping cart.");
-        cartChecks.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
-        cartChecks.assertTrue(cartPage.selectedOptions().contains(data.get("color")), "The cart should show the selected color.");
-        cartChecks.assertTrue(cartPage.selectedOptions().contains(data.get("size")), "The cart should show the selected size.");
-        cartChecks.assertAll();
+        softAssert.assertTrue(cartPage.isCartPageOpen(), "User should be redirected to the shopping cart.");
+        softAssert.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
+        softAssert.assertTrue(cartPage.selectedOptions().contains(data.get("color")), "The cart should show the selected color.");
+        softAssert.assertTrue(cartPage.selectedOptions().contains(data.get("size")), "The cart should show the selected size.");
+        softAssert.assertAll();
     }
 
     @Test(description = "TC14 - Add the same shoes to the cart twice")
@@ -129,11 +123,10 @@ public class CartTests extends BaseTest {
         Assert.assertEquals(cartPage.quantity(), "1", "The cart quantity should be 1 after the first add.");
 
         addSelectedShoesToCart(data);
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(cartPage.isCartPageOpen(), "User should be redirected to the shopping cart.");
-        softly.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
-        softly.assertEquals(cartPage.quantity(), data.get("quantity"), "The cart quantity should increase after the second add.");
-        softly.assertAll();
+        softAssert.assertTrue(cartPage.isCartPageOpen(), "User should be redirected to the shopping cart.");
+        softAssert.assertTrue(cartPage.containsProduct(data.get("productName")), "The selected product should appear in the cart.");
+        softAssert.assertEquals(cartPage.quantity(), data.get("quantity"), "The cart quantity should increase after the second add.");
+        softAssert.assertAll();
     }
 
     @Test(description = "TC15 - Remove Dorian shoes from the cart")
@@ -150,13 +143,12 @@ public class CartTests extends BaseTest {
 
         cartPage.removeItem();
 
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(cartPage.isCartEmpty(), "The shopping cart should be empty after the product is removed.");
-        softly.assertTrue(
+        softAssert.assertTrue(cartPage.isCartEmpty(), "The shopping cart should be empty after the product is removed.");
+        softAssert.assertTrue(
                 cartPage.emptyCartMessage().contains(data.get("expectedMessage")),
                 "The empty cart message should be displayed."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 
     private void loginAsNewShopper() {

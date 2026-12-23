@@ -9,7 +9,6 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
 import org.testng.annotations.Test;
-import org.testng.asserts.SoftAssert;
 
 import java.util.List;
 
@@ -32,13 +31,12 @@ public class LoginTests extends BaseTest {
         loginPage.enterPassword(loginData.get("password"));
         loginPage.clickLogin();
 
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(accountPage.isDashboardOpen(), "User should be redirected to My Dashboard after login.");
-        softly.assertTrue(
+        softAssert.assertTrue(accountPage.isDashboardOpen(), "User should be redirected to My Dashboard after login.");
+        softAssert.assertTrue(
                 accountPage.welcomeMessage().toLowerCase().contains(accountData.get("firstName").toLowerCase()),
                 "The welcome message should include the logged-in user's name."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 
     @Test(description = "TC07 - Log in with an invalid password")
@@ -56,13 +54,12 @@ public class LoginTests extends BaseTest {
         loginPage.enterPassword(invalidData.get("password"));
         loginPage.clickLogin();
 
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
-        softly.assertTrue(
+        softAssert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
+        softAssert.assertTrue(
                 loginPage.errorMessage().contains(invalidData.get("expectedMessage")),
                 "An invalid login message should be displayed."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 
     @Test(description = "TC08 - Log in with empty email and password")
@@ -76,14 +73,13 @@ public class LoginTests extends BaseTest {
         loginPage.clickLogin();
 
         List<String> messages = loginPage.validationMessages();
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
-        softly.assertFalse(messages.isEmpty(), "Required-field messages should be displayed.");
-        softly.assertTrue(
+        softAssert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
+        softAssert.assertFalse(messages.isEmpty(), "Required-field messages should be displayed.");
+        softAssert.assertTrue(
                 messages.stream().allMatch(message -> message.contains(data.get("expectedMessage"))),
                 "Each validation message should say the field is required."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 
     @Test(description = "TC09 - Log in with an invalid email format")
@@ -99,13 +95,12 @@ public class LoginTests extends BaseTest {
         loginPage.clickLogin();
 
         List<String> messages = loginPage.validationMessages();
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
-        softly.assertTrue(
+        softAssert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
+        softAssert.assertTrue(
                 messages.stream().anyMatch(message -> message.contains(data.get("expectedMessage"))),
                 "An invalid email message should be displayed."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 
     @Test(description = "TC10 - Log in with an unregistered email")
@@ -120,12 +115,11 @@ public class LoginTests extends BaseTest {
         loginPage.enterPassword(data.get("password"));
         loginPage.clickLogin();
 
-        SoftAssert softly = new SoftAssert();
-        softly.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
-        softly.assertTrue(
+        softAssert.assertTrue(loginPage.isLoginPageOpen(), "User should stay on the Login page.");
+        softAssert.assertTrue(
                 loginPage.errorMessage().contains(data.get("expectedMessage")),
                 "An invalid login message should be displayed."
         );
-        softly.assertAll();
+        softAssert.assertAll();
     }
 }
